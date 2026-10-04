@@ -229,6 +229,7 @@ IPA pronunciations and meanings.
 | zú | `[zuː]` | zoo |
 | hárţs | `[haːɾʈs]` | hearts (card game) |
 | hóţţel | `[hoːʈːel]` | hotel |
+| póğádà | `[po̞ːʋaːd̪æ̆]` | don't go |
 
 ## Setup
 

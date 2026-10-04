@@ -331,6 +331,7 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("zú", "[zuː]", "zoo"),
             arrayOf("hárţs", "[haːɾʈs]", "hearts (card game)"),
             arrayOf("hóţţel", "[hoːʈːel]", "hotel"),
+            arrayOf("póğádà", "[po̞ːʋaːd̪æ̆]", "don't go"),
         )
     }
 }
