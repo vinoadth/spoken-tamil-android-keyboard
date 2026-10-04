@@ -37,18 +37,16 @@ class PronunciationActivity : AppCompatActivity() {
         buildExamples(findViewById(R.id.pron_examples_container))
     }
 
-    /** Fills the examples section with a Tamil Latin / IPA / Meaning / Notes table. */
+    /** Fills the examples section with a Word / IPA / Meaning table. */
     private fun buildExamples(container: LinearLayout) {
-        if (EXAMPLES.isEmpty()) {
-            container.addView(bodyText(getString(R.string.pron_examples_body)))
-            return
-        }
+        container.addView(bodyText(getString(R.string.pron_examples_body)))
+        if (EXAMPLES.isEmpty()) return
         val table = TableLayout(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-            )
-            addView(exampleRow(arrayOf("Tamil Latin", "IPA", "Meaning", "Notes"), header = true))
+            ).apply { topMargin = dp(12) }
+            addView(exampleRow(arrayOf("Word", "IPA", "Meaning"), header = true))
             for (row in EXAMPLES) {
                 addView(exampleRow(row))
             }
@@ -62,8 +60,6 @@ class PronunciationActivity : AppCompatActivity() {
             addView(cell(cells[0], sp = 14f, bold = header, color = color, stretch = true))
             addView(cell(cells[1], sp = 14f, mono = !header, bold = header, color = color, stretch = true))
             addView(cell(cells[2], sp = 14f, bold = header, color = color, stretch = true))
-            // Optional notes: extra details about the example, shown next to the meaning.
-            addView(cell(cells.getOrElse(3) { "" }, sp = 14f, bold = header, color = color, stretch = true))
         }
 
     /** Fills the pronunciation section with the letter tables and the nasal-vowel notes. */
@@ -72,7 +68,12 @@ class PronunciationActivity : AppCompatActivity() {
         container.addView(letterTable(VOWELS))
 
         container.addView(sectionTitle(getString(R.string.pron_consonants_title)))
-        container.addView(letterTable(CONSONANTS))
+        container.addView(bodyText(getString(R.string.pron_consonants_body), topMarginDp = 12))
+        container.addView(subTitle(getString(R.string.pron_consonants_stops_title)))
+        container.addView(letterTable(CONSONANTS_STOPS))
+        container.addView(subTitle(getString(R.string.pron_consonants_sonorants_title)))
+        container.addView(letterTable(CONSONANTS_SONORANTS))
+        container.addView(bodyText(getString(R.string.pron_consonants_g_note), topMarginDp = 12))
 
         container.addView(sectionTitle(getString(R.string.pron_nasal_title)))
         container.addView(bodyText(getString(R.string.pron_nasal_body), topMarginDp = 12))
@@ -81,7 +82,46 @@ class PronunciationActivity : AppCompatActivity() {
         container.addView(bodyText(getString(R.string.pron_nasal_rule2), topMarginDp = 12))
         container.addView(letterTable(NASAL_NNG))
         container.addView(bodyText(getString(R.string.pron_nasal_examples), topMarginDp = 12))
+
+        container.addView(sectionTitle(getString(R.string.pron_order_title)))
+        container.addView(bodyText(getString(R.string.pron_order_body), topMarginDp = 12))
+        container.addView(orderTable(ALPHABET))
     }
+
+    private fun subTitle(text: String): TextView =
+        TextView(this).apply {
+            this.text = text
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(ContextCompat.getColor(context, R.color.app_on_background))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(12) }
+        }
+
+    /** Builds a two-up Letter / Order table that lays the alphabet out in sequence. */
+    private fun orderTable(letters: List<String>): TableLayout =
+        TableLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(8) }
+            val rows = (letters.size + 1) / 2
+            for (i in 0 until rows) {
+                addView(orderRow(letters, left = i, right = i + rows))
+            }
+        }
+
+    private fun orderRow(letters: List<String>, left: Int, right: Int): TableRow =
+        TableRow(this).apply {
+            addView(cell(letters[left], sp = 18f, bold = true, color = R.color.app_primary, widthDp = 48))
+            addView(cell("${left + 1}", sp = 14f, color = R.color.app_on_background, widthDp = 48))
+            if (right < letters.size) {
+                addView(cell(letters[right], sp = 18f, bold = true, color = R.color.app_primary, widthDp = 48))
+                addView(cell("${right + 1}", sp = 14f, color = R.color.app_on_background, stretch = true))
+            }
+        }
 
     private fun sectionTitle(text: String, topMarginDp: Int = 20): TextView =
         TextView(this).apply {
@@ -177,17 +217,20 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("ù", "ɯ̆", "ultra-short close back unrounded vowel"),
         )
 
-        val CONSONANTS = listOf(
+        val CONSONANTS_STOPS = listOf(
             arrayOf("k", "k", "voiceless velar stop"),
             arrayOf("g", "ɡ", "voiced velar stop"),
-            arrayOf("ĉ", "t̠ʃ", "voiceless post-alveolar affricate"),
-            arrayOf("j", "d̠ʒ", "voiced post-alveolar affricate"),
+            arrayOf("ĉ", "t͡ʃ", "voiceless post-alveolar affricate"),
+            arrayOf("j", "d͡ʒ", "voiced post-alveolar affricate"),
             arrayOf("ţ", "ʈ", "voiceless retroflex stop"),
             arrayOf("ḑ", "ɖ", "voiced retroflex stop"),
             arrayOf("t", "t̪", "voiceless dental stop"),
             arrayOf("d", "d̪", "voiced dental stop"),
             arrayOf("p", "p", "voiceless bilabial stop"),
             arrayOf("b", "b", "voiced bilabial stop"),
+        )
+
+        val CONSONANTS_SONORANTS = listOf(
             arrayOf("m", "m", "bilabial nasal"),
             arrayOf("ǹ", "n̪", "dental nasal"),
             arrayOf("n", "n", "alveolar nasal"),
@@ -195,7 +238,7 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("ñ", "ɲ", "palatal nasal"),
             arrayOf("ň", "ŋ", "velar nasal"),
             arrayOf("f", "f", "voiceless labiodental fricative"),
-            arrayOf("ğ", "v", "voiced labiodental fricative"),
+            arrayOf("ğ", "ʋ", "voiced labiodental approximant"),
             arrayOf("s", "s", "voiceless alveolar fricative"),
             arrayOf("z", "z", "voiced alveolar fricative"),
             arrayOf("ş", "ʂ", "voiceless retroflex fricative"),
@@ -207,6 +250,14 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("l", "l", "alveolar lateral approximant"),
             arrayOf("ļ", "ɭ", "retroflex lateral approximant"),
             arrayOf("ǯ", "ɻ", "retroflex approximant"),
+        )
+
+        // Complete ordered inventory; positions 1..44 are rendered from this order.
+        val ALPHABET = listOf(
+            "a", "á", "i", "í", "u", "ú", "e", "é", "à", "æ", "o",
+            "ó", "ì", "ù", "ŋ", "k", "g", "ğ", "ň", "ĉ", "j", "ñ",
+            "ţ", "ḑ", "ņ", "t", "d", "ǹ", "p", "b", "m", "ŗ", "n",
+            "y", "r", "l", "v", "f", "ǯ", "ļ", "ş", "s", "z", "h",
         )
 
         val NASAL_NG = listOf(
@@ -229,11 +280,57 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("uňg", "ũɡ"),
         )
 
-        // Tamil Latin, IPA, meaning, and optional notes. Add rows here to populate the
-        // examples table; the 4th (notes) entry is optional per row.
+        // Word, IPA, meaning. Mirrors the examples table in README.md.
         val EXAMPLES = listOf(
-            arrayOf("adù", "ad̪ɯ̆", "that", "\u0b85\u0ba4\u0bc1"),
-            arrayOf("áḑù", "aːɖɯ̆", "goat", "\u0b86\u0b9f\u0bc1"),
+            arrayOf("aìs kaţţi", "[ay̆s kaʈːi]", "ice chunk or ice cube"),
+            arrayOf("aņil", "[aɳil]", "squirrel"),
+            arrayOf("áḑù", "[aːɖɯ̆]", "goat"),
+            arrayOf("árañjù", "[aːɾaɲd͡ʒɯ̆]", "orange"),
+            arrayOf("í", "[iː]", "housefly"),
+            arrayOf("uḑumbù", "[uɖumbɯ̆]", "monitor lizard"),
+            arrayOf("uļi", "[uɭi]", "awl"),
+            arrayOf("úñjal", "[uːɲd͡ʒal]", "swing"),
+            arrayOf("eŗumbù", "[erumbɯ̆]", "ant"),
+            arrayOf("éņi", "[eːɳi]", "ladder"),
+            arrayOf("odaḑù", "[od̪aɖɯ̆]", "lips"),
+            arrayOf("kaìŗù", "[kay̆rɯ̆]", "rope"),
+            arrayOf("karaḑi", "[kaɾaɖi]", "bear"),
+            arrayOf("kiļi", "[kiɭi]", "parrot"),
+            arrayOf("kúḑù", "[kuːɖɯ̆]", "nest"),
+            arrayOf("kogà", "[kogæ̆]", "cave"),
+            arrayOf("koḑi", "[koɖi]", "flag"),
+            arrayOf("jáḑi", "[d͡ʒaːɖi]", "jar"),
+            arrayOf("jeţţù", "[d͡ʒeʈːɯ̆]", "jet"),
+            arrayOf("taţţù", "[t̪aʈːɯ̆]", "plate"),
+            arrayOf("paţţáŋ púĉĉi", "[paʈːaː̃ puːt͡ʃːi]", "butterfly"),
+            arrayOf("paţţoŋ", "[paʈːõ]", "kite"),
+            arrayOf("paǹdù", "[pan̪d̪ɯ̆]", "ball"),
+            arrayOf("pánà", "[paːnæ̆]", "pot"),
+            arrayOf("pæņţù", "[pæɳʈɯ̆]", "pants"),
+            arrayOf("breḑḑù", "[bɾeɖːɯ̆]", "bread"),
+            arrayOf("maroŋ", "[maɾõ]", "tree"),
+            arrayOf("mín", "[miːn]", "fish"),
+            arrayOf("muǹdùri", "[mun̪d̪ɯ̆ɾi]", "cashew"),
+            arrayOf("meǯùgùvatti", "[meɻɯ̆ɡɯ̆ʋat̪ːi]", "candle"),
+            arrayOf("naņḑù", "[naɳɖɯ̆]", "crab"),
+            arrayOf("nattà", "[nat̪ːæ̆]", "snail"),
+            arrayOf("rójá", "[roːd͡ʒaː]", "rose"),
+            arrayOf("lifţ", "[lifʈ]", "lift (elevator)"),
+            arrayOf("vaļàyàl", "[vaɭæjæl]", "bangle"),
+            arrayOf("váĉĉù", "[vaːt͡ʃːɯ̆]", "watch (wristwatch)"),
+            arrayOf("váǯà", "[vaːɻæ̆]", "banana"),
+            arrayOf("véli", "[veːli]", "fence"),
+            arrayOf("fæn", "[fæn]", "fan"),
+            arrayOf("şárţs", "[ʃaːɾʈs]", "shorts"),
+            arrayOf("şú", "[ʃuː]", "shoe"),
+            arrayOf("saìkkìl", "[say̆kːyl]", "bicycle"),
+            arrayOf("saňgùli", "[sãɡɯ̆li]", "chain"),
+            arrayOf("siňgoŋ", "[sĩɡõ]", "lion"),
+            arrayOf("sóļoŋ", "[soːɭõ]", "corn"),
+            arrayOf("zíbrákrásiň", "[ziːbɾaːkɾaːsiŋ]", "zebra crossing"),
+            arrayOf("zú", "[zuː]", "zoo"),
+            arrayOf("hárţs", "[haːɾʈs]", "hearts (card game)"),
+            arrayOf("hóţţel", "[hoːʈːel]", "hotel"),
         )
     }
 }

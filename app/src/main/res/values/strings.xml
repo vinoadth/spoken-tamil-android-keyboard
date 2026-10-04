@@ -23,12 +23,17 @@
     <string name="pron_intro">The keyboard writes Tamil in a Latin alphabet with diacritics, where each letter maps to a single Standard Spoken Tamil sound. The tables below give the IPA value of every letter. Long-press a key to reach its diacritic forms.</string>
     <string name="pron_vowels_title">Vowels</string>
     <string name="pron_consonants_title">Consonants</string>
+    <string name="pron_consonants_body">The consonant inventory is divided below into stops and affricates, followed by nasals, fricatives, approximants, and rhotics.</string>
+    <string name="pron_consonants_stops_title">Stops and affricates</string>
+    <string name="pron_consonants_sonorants_title">Nasals, fricatives, approximants, and rhotics</string>
+    <string name="pron_consonants_g_note">Note on ğ: ğ can be pronounced two ways — by default as ʋ, but it can also be pronounced as ɡ, because native speakers generally do not perceive a distinct difference between them in conversational contexts.</string>
     <string name="pron_nasal_title">Nasal vowels</string>
     <string name="pron_nasal_body">Spoken Tamil often nasalises a vowel instead of pronouncing a full nasal consonant. Two spellings trigger this, and in both the nasalisation shows up in IPA as a tilde over the vowel (◌̃).</string>
     <string name="pron_nasal_rule1">1. Vowel + ŋ — a ŋ written after a vowel is not a separate consonant. It nasalises the vowel before it while keeping that vowel\'s quality and length:</string>
-    <string name="pron_nasal_rule2">2. Vowel + ň + g — on its own ň is the velar nasal ŋ. But when it stands between a vowel and g, the vowel is nasalised and a full ɡ still follows:</string>
+    <string name="pron_nasal_rule2">2. Vowel + ň + g — on its own ň is the velar nasal ŋ. But when it stands between a vowel and g, the vowel is nasalised and a full ɡ still follows. (The palatal nasal ñ is distinct: it is always followed by j as ñj, never by g.)</string>
     <string name="pron_nasal_examples">For example, avaŋ is /awã/, póňgà is /põ̞ːɡæ̆/, and varùváŋ is /waɾɯ̆wãː/.</string>
+    <string name="pron_order_title">Complete alphabetical order</string>
+    <string name="pron_order_body">The complete ordered inventory of letters used in the Spoken Tamil transliteration system is listed below. Examples and vocabulary throughout this guide follow this sequential order.</string>
     <string name="pron_examples_title">Examples</string>
-    <!-- Fill in worked examples here; the surrounding styling stays as-is. -->
-    <string name="pron_examples_body">Examples coming soon.</string>
+    <string name="pron_examples_body">The vocabulary list below demonstrates typical Spoken Tamil words along with their IPA pronunciations and meanings.</string>
 </resources>

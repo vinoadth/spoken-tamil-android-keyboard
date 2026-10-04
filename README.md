@@ -63,18 +63,28 @@ letter. Long-press a key to reach its diacritic forms.
 
 ### Consonants
 
+The consonant inventory is divided below into stops and affricates, followed by
+nasals, fricatives, approximants, and rhotics.
+
+#### Stops and affricates
+
 | Letter | IPA | Sound |
 | :----: | :-: | ----- |
 | k | `k`   | voiceless velar stop |
 | g | `ɡ`   | voiced velar stop |
-| ĉ | `t̠ʃ`  | voiceless post-alveolar affricate |
-| j | `d̠ʒ`  | voiced post-alveolar affricate |
+| ĉ | `t͡ʃ`  | voiceless post-alveolar affricate |
+| j | `d͡ʒ`  | voiced post-alveolar affricate |
 | ţ | `ʈ`   | voiceless retroflex stop |
 | ḑ | `ɖ`   | voiced retroflex stop |
 | t | `t̪`   | voiceless dental stop |
 | d | `d̪`   | voiced dental stop |
 | p | `p`   | voiceless bilabial stop |
 | b | `b`   | voiced bilabial stop |
+
+#### Nasals, fricatives, approximants, and rhotics
+
+| Letter | IPA | Sound |
+| :----: | :-: | ----- |
 | m | `m`   | bilabial nasal |
 | ǹ | `n̪`   | dental nasal |
 | n | `n`   | alveolar nasal |
@@ -82,7 +92,7 @@ letter. Long-press a key to reach its diacritic forms.
 | ñ | `ɲ`   | palatal nasal |
 | ň | `ŋ`   | velar nasal |
 | f | `f`   | voiceless labiodental fricative |
-| ğ | `v`   | voiced labiodental fricative |
+| ğ | `ʋ`   | voiced labiodental approximant |
 | s | `s`   | voiceless alveolar fricative |
 | z | `z`   | voiced alveolar fricative |
 | ş | `ʂ`   | voiceless retroflex fricative |
@@ -94,6 +104,10 @@ letter. Long-press a key to reach its diacritic forms.
 | l | `l`   | alveolar lateral approximant |
 | ļ | `ɭ`   | retroflex lateral approximant |
 | ǯ | `ɻ`   | retroflex approximant |
+
+> **Note on `ğ`:** `ğ` can be pronounced two ways — by default as `ʋ`, but it can
+> also be pronounced as `ɡ`, because native speakers generally do not perceive a
+> distinct difference between them in conversational contexts.
 
 ### Nasal vowels
 
@@ -114,7 +128,8 @@ IPA as a tilde over the vowel (◌̃):
 
 2. **Vowel + `ň` + `g`** — on its own `ň` is the velar nasal `ŋ`. But when it
    stands between a vowel and `g`, the vowel is nasalised and a full `ɡ` still
-   follows:
+   follows. (The palatal nasal `ñ` is distinct: it is always followed by `j` as
+   `ñj`, never by `g`.)
 
    | Spelling | IPA | | Spelling | IPA |
    | :------: | :--: | - | :------: | :--: |
@@ -127,15 +142,93 @@ IPA as a tilde over the vowel (◌̃):
 For example, **avaŋ** is `/awã/`, **póňgà** is `/põ̞ːɡæ̆/`, and **varùváŋ** is
 `/waɾɯ̆wãː/`.
 
+### Complete alphabetical order
+
+The complete ordered inventory of letters used in the Spoken Tamil transliteration
+system is listed below. Examples and vocabulary throughout this guide follow this
+sequential order.
+
+| Letter | Order | | Letter | Order |
+| :----: | :---: | - | :----: | :---: |
+| a | 1  | | ţ | 23 |
+| á | 2  | | ḑ | 24 |
+| i | 3  | | ņ | 25 |
+| í | 4  | | t | 26 |
+| u | 5  | | d | 27 |
+| ú | 6  | | ǹ | 28 |
+| e | 7  | | p | 29 |
+| é | 8  | | b | 30 |
+| à | 9  | | m | 31 |
+| æ | 10 | | ŗ | 32 |
+| o | 11 | | n | 33 |
+| ó | 12 | | y | 34 |
+| ì | 13 | | r | 35 |
+| ù | 14 | | l | 36 |
+| ŋ | 15 | | v | 37 |
+| k | 16 | | f | 38 |
+| g | 17 | | ǯ | 39 |
+| ğ | 18 | | ļ | 40 |
+| ň | 19 | | ş | 41 |
+| ĉ | 20 | | s | 42 |
+| j | 21 | | z | 43 |
+| ñ | 22 | | h | 44 |
+
 ### Examples
 
-<!-- Add worked examples below; keep the table format and fill in the rows. -->
+The vocabulary list below demonstrates typical Spoken Tamil words along with their
+IPA pronunciations and meanings.
 
-| Tamil Latin | IPA | Meaning | Notes |
-| ----------- | --- | ------- | ----- |
-|             |     |         |       |
-|             |     |         |       |
-|             |     |         |       |
+| Word | IPA | Meaning |
+| ---- | --- | ------- |
+| aìs kaţţi | `[ay̆s kaʈːi]` | ice chunk or ice cube |
+| aņil | `[aɳil]` | squirrel |
+| áḑù | `[aːɖɯ̆]` | goat |
+| árañjù | `[aːɾaɲd͡ʒɯ̆]` | orange |
+| í | `[iː]` | housefly |
+| uḑumbù | `[uɖumbɯ̆]` | monitor lizard |
+| uļi | `[uɭi]` | awl |
+| úñjal | `[uːɲd͡ʒal]` | swing |
+| eŗumbù | `[erumbɯ̆]` | ant |
+| éņi | `[eːɳi]` | ladder |
+| odaḑù | `[od̪aɖɯ̆]` | lips |
+| kaìŗù | `[kay̆rɯ̆]` | rope |
+| karaḑi | `[kaɾaɖi]` | bear |
+| kiļi | `[kiɭi]` | parrot |
+| kúḑù | `[kuːɖɯ̆]` | nest |
+| kogà | `[kogæ̆]` | cave |
+| koḑi | `[koɖi]` | flag |
+| jáḑi | `[d͡ʒaːɖi]` | jar |
+| jeţţù | `[d͡ʒeʈːɯ̆]` | jet |
+| taţţù | `[t̪aʈːɯ̆]` | plate |
+| paţţáŋ púĉĉi | `[paʈːaː̃ puːt͡ʃːi]` | butterfly |
+| paţţoŋ | `[paʈːõ]` | kite |
+| paǹdù | `[pan̪d̪ɯ̆]` | ball |
+| pánà | `[paːnæ̆]` | pot |
+| pæņţù | `[pæɳʈɯ̆]` | pants |
+| breḑḑù | `[bɾeɖːɯ̆]` | bread |
+| maroŋ | `[maɾõ]` | tree |
+| mín | `[miːn]` | fish |
+| muǹdùri | `[mun̪d̪ɯ̆ɾi]` | cashew |
+| meǯùgùvatti | `[meɻɯ̆ɡɯ̆ʋat̪ːi]` | candle |
+| naņḑù | `[naɳɖɯ̆]` | crab |
+| nattà | `[nat̪ːæ̆]` | snail |
+| rójá | `[roːd͡ʒaː]` | rose |
+| lifţ | `[lifʈ]` | lift (elevator) |
+| vaļàyàl | `[vaɭæjæl]` | bangle |
+| váĉĉù | `[vaːt͡ʃːɯ̆]` | watch (wristwatch) |
+| váǯà | `[vaːɻæ̆]` | banana |
+| véli | `[veːli]` | fence |
+| fæn | `[fæn]` | fan |
+| şárţs | `[ʃaːɾʈs]` | shorts |
+| şú | `[ʃuː]` | shoe |
+| saìkkìl | `[say̆kːyl]` | bicycle |
+| saňgùli | `[sãɡɯ̆li]` | chain |
+| siňgoŋ | `[sĩɡõ]` | lion |
+| sóļoŋ | `[soːɭõ]` | corn |
+| zíbrákrásiň | `[ziːbɾaːkɾaːsiŋ]` | zebra crossing |
+| zú | `[zuː]` | zoo |
+| hárţs | `[haːɾʈs]` | hearts (card game) |
+| hóţţel | `[hoːʈːel]` | hotel |
 
 ## Setup
 
