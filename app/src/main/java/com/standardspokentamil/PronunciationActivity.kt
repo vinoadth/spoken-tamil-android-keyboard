@@ -66,6 +66,7 @@ class PronunciationActivity : AppCompatActivity() {
     private fun buildPronunciation(container: LinearLayout) {
         container.addView(sectionTitle(getString(R.string.pron_vowels_title), topMarginDp = 24))
         container.addView(letterTable(VOWELS))
+        container.addView(bodyText(getString(R.string.pron_vowels_note), topMarginDp = 12))
 
         container.addView(sectionTitle(getString(R.string.pron_consonants_title)))
         container.addView(bodyText(getString(R.string.pron_consonants_body), topMarginDp = 12))
@@ -80,7 +81,7 @@ class PronunciationActivity : AppCompatActivity() {
         container.addView(bodyText(getString(R.string.pron_nasal_rule1), topMarginDp = 12))
         container.addView(letterTable(NASAL_NG))
         container.addView(bodyText(getString(R.string.pron_nasal_rule2), topMarginDp = 12))
-        container.addView(letterTable(NASAL_NNG))
+        container.addView(letterTable(NASAL_CLUSTERS))
         container.addView(bodyText(getString(R.string.pron_nasal_examples), topMarginDp = 12))
 
         container.addView(sectionTitle(getString(R.string.pron_order_title)))
@@ -199,7 +200,7 @@ class PronunciationActivity : AppCompatActivity() {
         (value * resources.displayMetrics.density).toInt()
 
     private companion object {
-        // Letter, IPA, sound. Matches ~/Downloads/alphabet.rs.
+        // Letter, IPA, sound. The tables here and in README.md copy chapter 2 of the Standard Spoken Tamil book.
         val VOWELS = listOf(
             arrayOf("a", "a", "short open vowel"),
             arrayOf("á", "aː", "long open vowel"),
@@ -211,7 +212,7 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("é", "e̞ː", "long mid front vowel"),
             arrayOf("o", "o̞", "short mid back rounded vowel"),
             arrayOf("ó", "o̞ː", "long mid back rounded vowel"),
-            arrayOf("à", "æ̆", "ultra-short near-open front vowel"),
+            arrayOf("à", "æ", "short near-open front vowel"),
             arrayOf("æ", "æː", "long near-open front vowel"),
             arrayOf("ì", "y̆", "ultra-short close front rounded vowel"),
             arrayOf("ù", "ɯ̆", "ultra-short close back unrounded vowel"),
@@ -220,8 +221,8 @@ class PronunciationActivity : AppCompatActivity() {
         val CONSONANTS_STOPS = listOf(
             arrayOf("k", "k", "voiceless velar stop"),
             arrayOf("g", "ɡ", "voiced velar stop"),
-            arrayOf("ĉ", "t͡ʃ", "voiceless post-alveolar affricate"),
-            arrayOf("j", "d͡ʒ", "voiced post-alveolar affricate"),
+            arrayOf("ĉ", "tʃ", "voiceless post-alveolar affricate"),
+            arrayOf("j", "dʒ", "voiced post-alveolar affricate"),
             arrayOf("ţ", "ʈ", "voiceless retroflex stop"),
             arrayOf("ḑ", "ɖ", "voiced retroflex stop"),
             arrayOf("t", "t̪", "voiceless dental stop"),
@@ -236,14 +237,15 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("n", "n", "alveolar nasal"),
             arrayOf("ņ", "ɳ", "retroflex nasal"),
             arrayOf("ñ", "ɲ", "palatal nasal"),
-            arrayOf("ň", "ŋ", "velar nasal"),
+            arrayOf("ň", "ŋ", "velar nasal (the ng in English sing)"),
+            arrayOf("ŋ", "Ṽ", "nasalisation of the preceding vowel (word-final; no consonant is pronounced)"),
             arrayOf("f", "f", "voiceless labiodental fricative"),
-            arrayOf("ğ", "ʋ", "voiced labiodental approximant"),
+            arrayOf("ğ", "w", "labial–velar approximant (or [ɡ])"),
             arrayOf("s", "s", "voiceless alveolar fricative"),
             arrayOf("z", "z", "voiced alveolar fricative"),
             arrayOf("ş", "ʂ", "voiceless retroflex fricative"),
             arrayOf("h", "h", "voiceless glottal fricative"),
-            arrayOf("v", "w", "labial–velar approximant"),
+            arrayOf("v", "ʋ", "voiced labiodental approximant (lower lip touching upper front teeth)"),
             arrayOf("y", "j", "palatal approximant"),
             arrayOf("r", "ɾ", "alveolar tap"),
             arrayOf("ŗ", "r", "alveolar trill"),
@@ -270,14 +272,12 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("uŋ", "ũ"),
         )
 
-        val NASAL_NNG = listOf(
-            arrayOf("aňg", "ãɡ"),
-            arrayOf("áňg", "ãːɡ"),
-            arrayOf("eňg", "ẽ̞ɡ"),
-            arrayOf("éňg", "ẽ̞ːɡ"),
-            arrayOf("oňg", "õ̞ɡ"),
-            arrayOf("óňg", "õ̞ːɡ"),
-            arrayOf("uňg", "ũɡ"),
+        val NASAL_CLUSTERS = listOf(
+            arrayOf("ňg", "ŋɡ", "saňgùli [saŋɡɯli], chain"),
+            arrayOf("ñj", "ɲd͡ʒ", "árañjù [aːɾaɲd͡ʒɯ̆], orange"),
+            arrayOf("ņḑ", "ɳɖ", "naņḑù [naɳɖɯ̆], crab"),
+            arrayOf("ǹd", "n̪d̪", "paǹdù [pan̪d̪ɯ̆], ball"),
+            arrayOf("mb", "mb", "uḑumbù [uɖumbɯ̆], monitor lizard"),
         )
 
         // Word, IPA, meaning. Mirrors the examples table in README.md.
@@ -292,46 +292,46 @@ class PronunciationActivity : AppCompatActivity() {
             arrayOf("úñjal", "[uːɲd͡ʒal]", "swing"),
             arrayOf("eŗumbù", "[erumbɯ̆]", "ant"),
             arrayOf("éņi", "[eːɳi]", "ladder"),
-            arrayOf("odaḑù", "[od̪aɖɯ̆]", "lips"),
-            arrayOf("kaìŗù", "[kay̆rɯ̆]", "rope"),
+            arrayOf("odaḑù", "[o̞d̪aɖɯ̆]", "lips"),
+            arrayOf("kayìŗù", "[kay̆rɯ̆]", "rope"),
             arrayOf("karaḑi", "[kaɾaɖi]", "bear"),
             arrayOf("kiļi", "[kiɭi]", "parrot"),
             arrayOf("kúḑù", "[kuːɖɯ̆]", "nest"),
-            arrayOf("kogà", "[kogæ̆]", "cave"),
-            arrayOf("koḑi", "[koɖi]", "flag"),
+            arrayOf("kogà", "[ko̞gæ]", "cave"),
+            arrayOf("koḑi", "[ko̞ɖi]", "flag"),
             arrayOf("jáḑi", "[d͡ʒaːɖi]", "jar"),
             arrayOf("jeţţù", "[d͡ʒeʈːɯ̆]", "jet"),
             arrayOf("taţţù", "[t̪aʈːɯ̆]", "plate"),
-            arrayOf("paţţáŋ púĉĉi", "[paʈːaː̃ puːt͡ʃːi]", "butterfly"),
-            arrayOf("paţţoŋ", "[paʈːõ]", "kite"),
+            arrayOf("paţţáŋ púĉĉi", "[paʈːaː̃ puːtʃːi]", "butterfly"),
+            arrayOf("paţţoŋ", "[paʈːõ̞]", "kite"),
             arrayOf("paǹdù", "[pan̪d̪ɯ̆]", "ball"),
-            arrayOf("pánà", "[paːnæ̆]", "pot"),
-            arrayOf("pæņţù", "[pæɳʈɯ̆]", "pants"),
+            arrayOf("pánà", "[paːnæ]", "pot"),
+            arrayOf("pæņţù", "[pæːɳʈɯ̆]", "pants"),
             arrayOf("breḑḑù", "[bɾeɖːɯ̆]", "bread"),
-            arrayOf("maroŋ", "[maɾõ]", "tree"),
-            arrayOf("mín", "[miːn]", "fish"),
-            arrayOf("muǹdùri", "[mun̪d̪ɯ̆ɾi]", "cashew"),
-            arrayOf("meǯùgùvatti", "[meɻɯ̆ɡɯ̆ʋat̪ːi]", "candle"),
+            arrayOf("maroŋ", "[maɾõ̞]", "tree"),
+            arrayOf("mínù", "[miːnɯ̆]", "fish"),
+            arrayOf("muǹdùri", "[mun̪d̪ɯɾi]", "cashew"),
+            arrayOf("meǯùgùvatti", "[meɻɯɡɯʋat̪ːi]", "candle"),
             arrayOf("naņḑù", "[naɳɖɯ̆]", "crab"),
-            arrayOf("nattà", "[nat̪ːæ̆]", "snail"),
-            arrayOf("rójá", "[roːd͡ʒaː]", "rose"),
+            arrayOf("nattà", "[nat̪ːæ]", "snail"),
+            arrayOf("rójá", "[ro̞ːd͡ʒaː]", "rose"),
             arrayOf("lifţ", "[lifʈ]", "lift (elevator)"),
-            arrayOf("vaļàyàl", "[vaɭæjæl]", "bangle"),
-            arrayOf("váĉĉù", "[vaːt͡ʃːɯ̆]", "watch (wristwatch)"),
-            arrayOf("váǯà", "[vaːɻæ̆]", "banana"),
-            arrayOf("véli", "[veːli]", "fence"),
-            arrayOf("fæn", "[fæn]", "fan"),
-            arrayOf("şárţs", "[ʃaːɾʈs]", "shorts"),
-            arrayOf("şú", "[ʃuː]", "shoe"),
+            arrayOf("vaļàyal", "[ʋaɭæjal]", "bangle"),
+            arrayOf("váĉĉù", "[ʋaːtʃːɯ̆]", "watch (wristwatch)"),
+            arrayOf("váǯà", "[ʋaːɻæ]", "banana"),
+            arrayOf("véli", "[ʋeːli]", "fence"),
+            arrayOf("fænù", "[fæːnɯ̆]", "fan"),
+            arrayOf("şárţs", "[ʂaːɾʈs]", "shorts"),
+            arrayOf("şú", "[ʂuː]", "shoe"),
             arrayOf("saìkkìl", "[say̆kːyl]", "bicycle"),
-            arrayOf("saňgùli", "[sãɡɯ̆li]", "chain"),
-            arrayOf("siňgoŋ", "[sĩɡõ]", "lion"),
-            arrayOf("sóļoŋ", "[soːɭõ]", "corn"),
-            arrayOf("zíbrákrásiň", "[ziːbɾaːkɾaːsiŋ]", "zebra crossing"),
+            arrayOf("saňgùli", "[saŋɡɯli]", "chain"),
+            arrayOf("siňgoŋ", "[siŋɡõ̞]", "lion"),
+            arrayOf("sóļoŋ", "[so̞ːɭõ̞]", "corn"),
+            arrayOf("zíbrákŗásiň", "[ziːbɾaːkraːsiŋ]", "zebra crossing"),
             arrayOf("zú", "[zuː]", "zoo"),
             arrayOf("hárţs", "[haːɾʈs]", "hearts (card game)"),
-            arrayOf("hóţţel", "[hoːʈːel]", "hotel"),
-            arrayOf("póğádà", "[po̞ːʋaːd̪æ̆]", "don't go"),
+            arrayOf("hóţţel", "[ho̞ːʈːel]", "hotel"),
+            arrayOf("póğádà", "[po̞ːwaːd̪æ]", "don't go"),
         )
     }
 }

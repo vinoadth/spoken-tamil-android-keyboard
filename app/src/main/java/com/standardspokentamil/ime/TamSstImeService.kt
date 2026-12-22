@@ -10,15 +10,16 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import com.standardspokentamil.R
-import com.standardspokentamil.dictionary.Dictionary
-import com.standardspokentamil.dictionary.DictionaryLoader
+import com.standardspokentamil.dictionary.LanguageModel
+import com.standardspokentamil.dictionary.LanguageModelLoader
+import com.standardspokentamil.dictionary.Predictor
 import kotlin.concurrent.thread
 
 class TamSstImeService : InputMethodService(), KeyboardView.Listener {
 
     private var keyboardView: KeyboardView? = null
 
-    private var dictionary = Dictionary.EMPTY
+    private var predictor = Predictor(LanguageModel.EMPTY)
     private var fieldAllowsSuggestions = false
 
     private val editor = object : TypingSession.Editor {
@@ -42,21 +43,33 @@ class TamSstImeService : InputMethodService(), KeyboardView.Listener {
                 else -> ic.deleteSurroundingTextInCodePoints(1, 0)
             }
         }
+
+        override fun deleteBefore(length: Int) {
+            if (length > 0) currentInputConnection?.deleteSurroundingText(length, 0)
+        }
+
+        override fun textAroundCursor(): TypingSession.Surroundings? {
+            val ic = currentInputConnection ?: return null
+            if (!ic.getSelectedText(0).isNullOrEmpty()) return null
+            val before = ic.getTextBeforeCursor(CONTEXT_LENGTH, 0) ?: return null
+            val after = ic.getTextAfterCursor(2, 0) ?: return null
+            return TypingSession.Surroundings(before.toString(), after.toString())
+        }
     }
 
     private val session = TypingSession(
         editor,
-        suggest = { dictionary.suggest(it, KeyboardView.SUGGESTION_SLOTS) },
+        suggest = { context, typed -> predictor.suggest(context, typed, KeyboardView.MAX_SUGGESTIONS) },
         onSuggestions = { keyboardView?.suggestions = it },
     )
 
     override fun onCreate() {
         super.onCreate()
         val main = Handler(Looper.getMainLooper())
-        thread(name = "dictionary-loader") {
-            val loaded = DictionaryLoader.load(assets)
+        thread(name = "language-model-loader") {
+            val loaded = Predictor(LanguageModelLoader.load(assets))
             main.post {
-                dictionary = loaded
+                predictor = loaded
                 updateSuggestionMode()
             }
         }
@@ -68,8 +81,8 @@ class TamSstImeService : InputMethodService(), KeyboardView.Listener {
     }
 
     private fun updateSuggestionMode() {
-        keyboardView?.showSuggestionStrip = !dictionary.isEmpty
-        session.suggestionsEnabled = fieldAllowsSuggestions && !dictionary.isEmpty
+        keyboardView?.showSuggestionStrip = !predictor.isEmpty
+        session.suggestionsEnabled = fieldAllowsSuggestions && !predictor.isEmpty
     }
 
     /** Show the soft keyboard even when a hardware keyboard (e.g. an emulator's host keyboard) is attached. */
@@ -173,5 +186,10 @@ class TamSstImeService : InputMethodService(), KeyboardView.Listener {
             else -> return "\u23CE"
         }
         return getString(res)
+    }
+
+    private companion object {
+        /** How much text before the cursor is read to find the words of the current sentence. */
+        const val CONTEXT_LENGTH = 120
     }
 }

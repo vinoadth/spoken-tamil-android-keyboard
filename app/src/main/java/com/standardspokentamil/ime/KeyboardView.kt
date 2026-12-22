@@ -11,12 +11,14 @@ import android.text.TextUtils
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.standardspokentamil.R
 import com.standardspokentamil.layout.KeyDef
 import com.standardspokentamil.layout.TamSstLayout
+import kotlin.math.abs
 
 @SuppressLint("ViewConstructor")
 class KeyboardView(context: Context, private val listener: Listener) : View(context) {
@@ -55,7 +57,7 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
             invalidate()
         }
 
-    /** Whether the suggestion bar above the keys is shown; hidden while the dictionary is empty. */
+    /** Whether the suggestion bar above the keys is shown; hidden while there are no words to suggest. */
     var showSuggestionStrip: Boolean = false
         set(value) {
             if (field == value) return
@@ -67,14 +69,22 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
 
     var suggestions: List<String> = emptyList()
         set(value) {
-            val trimmed = value.take(SUGGESTION_SLOTS)
-            if (field == trimmed) return
-            field = trimmed
-            if (pressedKey?.type == KeyType.SUGGESTION) cancelPress()
+            if (field == value) return
+            field = value
+            if (pressedKey?.type == KeyType.SUGGESTION || isStripTouched) cancelPress()
+            suggestionKeys = value.map { SoftKey(KeyType.SUGGESTION) }
+            stripScroll = 0f
+            layoutSuggestions()
             invalidate()
         }
 
-    private val suggestionKeys: List<SoftKey> = List(SUGGESTION_SLOTS) { SoftKey(KeyType.SUGGESTION) }
+    private var suggestionKeys: List<SoftKey> = emptyList()
+
+    /** How far the suggestion bar is scrolled to the left, in pixels. */
+    private var stripScroll = 0f
+    private var isStripTouched = false
+    private var isStripScrolling = false
+    private var stripTouchX = 0f
 
     private var mode = Mode.TAMIL
     private var shiftState = ShiftState.OFF
@@ -149,10 +159,15 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
     private var pressedKey: SoftKey? = null
     private var popupOptions: List<String> = emptyList()
     private var popupSelected = 0
+    private var touchX = 0f
+    private var popupTouchX = 0f
+    private var isPopupSliding = false
     private val popupCells = mutableListOf<RectF>()
     private val popupFrame = RectF()
 
     private val isPopupShown get() = popupOptions.isNotEmpty()
+
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     private val longPressTimeout = 400L
     private val repeatStartDelay = 400L
@@ -203,12 +218,15 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         SoftKey(KeyType.SWITCH_IME, weight = 1.5f),
         SoftKey(KeyType.CHAR, KeyDef("AB08", ",", ",")),
         SoftKey(KeyType.SPACE, weight = 4f),
-        SoftKey(KeyType.CHAR, KeyDef("AB09", ".", ".")),
+        SoftKey(KeyType.CHAR, KeyDef("AB09", ".", ".", altOf("."), altOf("."))),
         SoftKey(KeyType.ENTER, weight = 1.5f),
     )
 
     private fun symbolKeys(chars: String): List<SoftKey> =
-        chars.map { SoftKey(KeyType.CHAR, KeyDef("SYM", it.toString(), it.toString())) }
+        chars.map { SoftKey(KeyType.CHAR, KeyDef("SYM", it.toString(), it.toString(), altOf(it.toString()))) }
+
+    /** The AltGr character of a punctuation key in the X11 layout, if it has one. */
+    private fun altOf(base: String): String? = TamSstLayout.punctuation.firstOrNull { it.base == base }?.alt
 
     private fun setMode(newMode: Mode) {
         mode = newMode
@@ -227,18 +245,17 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         }
     }
 
-    /** The key's plain ASCII character, shown as a hint and preselected on long-press. */
+    /** The key's AltGr character (plain ASCII on the letter keys), shown as a hint and preselected on long-press. */
     private fun alternateText(key: SoftKey): String? {
         val def = key.def ?: return null
-        if (def.alt == null || mode == Mode.SYMBOLS) return null
-        val alternate = if (isShifted) def.altShift else def.alt
+        val alternate = if (isShifted && mode == Mode.TAMIL) def.altShift else def.alt
         return alternate?.takeIf { it != primaryText(key) }
     }
 
-    /** All distinct characters of a four-level key, in X11 level order, offered on long-press. */
+    /** All distinct characters of a key with AltGr levels, in X11 level order, offered on long-press. */
     private fun longPressOptions(key: SoftKey): List<String> {
         val def = key.def ?: return emptyList()
-        if (def.alt == null || mode == Mode.SYMBOLS) return emptyList()
+        if (def.alt == null) return emptyList()
         val options = listOfNotNull(def.base, def.shift, def.alt, def.altShift).distinct()
         return if (options.size > 1) options else emptyList()
     }
@@ -247,6 +264,8 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         val options = longPressOptions(key)
         if (options.isEmpty()) return
         popupOptions = options
+        popupTouchX = touchX
+        isPopupSliding = false
         val primary = primaryText(key)
         popupSelected = options.indexOf(alternateText(key)).takeIf { it >= 0 }
             ?: options.indexOfFirst { it != primary }
@@ -265,7 +284,10 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         invalidate()
     }
 
+    /** Follows a finger that slides to another option; a finger that only trembles keeps the preselected one. */
     private fun selectPopupCell(x: Float) {
+        if (!isPopupSliding && abs(x - popupTouchX) < touchSlop) return
+        isPopupSliding = true
         val index = popupCells.indexOfFirst { x < it.right }.let { if (it < 0) popupCells.lastIndex else it }
         if (index != popupSelected) {
             popupSelected = index
@@ -277,6 +299,10 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         popupOptions = emptyList()
         popupCells.clear()
     }
+
+    /** A combining mark is drawn on a dotted circle, so that it can be seen on its own. */
+    private fun visible(text: String): String =
+        if (Character.getType(text.codePointAt(0)) == Character.NON_SPACING_MARK.toInt()) "\u25CC$text" else text
 
     private fun labelFor(key: SoftKey): String = when (key.type) {
         KeyType.CHAR -> primaryText(key)
@@ -303,11 +329,7 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
     private fun layoutKeys() {
         val usableWidth = width - 2 * keyboardPadding
         if (usableWidth <= 0) return
-        val slotWidth = usableWidth / SUGGESTION_SLOTS
-        suggestionKeys.forEachIndexed { i, key ->
-            val left = keyboardPadding + i * slotWidth
-            key.bounds.set(left, keyboardPadding, left + slotWidth, keyboardPadding + stripHeight)
-        }
+        layoutSuggestions()
         rows.forEachIndexed { rowIndex, row ->
             val unit = usableWidth / row.sumOf { weightOf(it).toDouble() }.toFloat()
             val top = keyboardPadding + stripHeight + rowIndex * keyHeight
@@ -320,13 +342,28 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         }
     }
 
+    /** Places the suggestions side by side: about a third of the bar each, or more for a long word. */
+    private fun layoutSuggestions() {
+        val usableWidth = width - 2 * keyboardPadding
+        if (usableWidth <= 0) return
+        val widths = suggestions.map {
+            (suggestionPaint.measureText(it) + 6 * keyGap).coerceIn(usableWidth / VISIBLE_SUGGESTIONS, usableWidth)
+        }
+        stripScroll = stripScroll.coerceIn(0f, (widths.sum() - usableWidth).coerceAtLeast(0f))
+        var left = keyboardPadding - stripScroll
+        suggestionKeys.forEachIndexed { i, key ->
+            key.bounds.set(left, keyboardPadding, left + widths[i], keyboardPadding + stripHeight)
+            left += widths[i]
+        }
+    }
+
     private fun weightOf(key: SoftKey): Float = if (isHidden(key)) 0f else key.weight
 
     private fun isHidden(key: SoftKey): Boolean = key.type == KeyType.SWITCH_IME && !showSwitchKey
 
     private fun isInteractive(key: SoftKey): Boolean = when (key.type) {
         KeyType.SPACER -> false
-        KeyType.SUGGESTION -> showSuggestionStrip && suggestionKeys.indexOf(key) < suggestions.size
+        KeyType.SUGGESTION -> showSuggestionStrip
         else -> !isHidden(key)
     }
 
@@ -361,7 +398,7 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
             canvas.drawText(labelFor(key), r.centerX(), baseline, paint)
 
             alternateText(key)?.let { hint ->
-                canvas.drawText(hint, r.right - half * 2, r.top - hintPaint.ascent() + half, hintPaint)
+                canvas.drawText(visible(hint), r.right - half * 2, r.top - hintPaint.ascent() + half, hintPaint)
             }
         }
         drawPopup(canvas)
@@ -382,7 +419,7 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
             canvas.drawText(label, 0, label.length, r.centerX(), baseline, suggestionPaint)
         }
         keyPaint.color = dividerColor
-        for (i in 1 until SUGGESTION_SLOTS) {
+        for (i in 1 until suggestionKeys.size) {
             val x = suggestionKeys[i].bounds.left
             val inset = stripHeight / 4
             canvas.drawRect(x - dividerWidth / 2, keyboardPadding + inset, x + dividerWidth / 2, keyboardPadding + stripHeight - inset, keyPaint)
@@ -401,7 +438,7 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
                 canvas.drawRoundRect(cell, keyRadius, keyRadius, keyPaint)
             }
             val baseline = cell.centerY() - (labelPaint.descent() + labelPaint.ascent()) / 2
-            canvas.drawText(text, cell.centerX(), baseline, labelPaint)
+            canvas.drawText(visible(text), cell.centerX(), baseline, labelPaint)
         }
     }
 
@@ -416,15 +453,22 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
                 if (activePointerId != MotionEvent.INVALID_POINTER_ID) release()
                 val index = event.actionIndex
                 activePointerId = event.getPointerId(index)
+                isStripTouched = showSuggestionStrip && event.getY(index) < keyboardPadding + stripHeight
+                stripTouchX = event.getX(index)
+                touchX = event.getX(index)
                 press(keyAt(event.getX(index), event.getY(index)))
             }
             MotionEvent.ACTION_MOVE -> {
                 val index = event.findPointerIndex(activePointerId)
-                if (index >= 0 && isPopupShown) {
+                if (index >= 0 && isStripTouched) {
+                    scrollStrip(event.getX(index))
+                } else if (index >= 0 && isPopupShown) {
                     selectPopupCell(event.getX(index))
                 } else if (index >= 0) {
+                    touchX = event.getX(index)
                     val key = keyAt(event.getX(index), event.getY(index))
-                    val sliding = key !== pressedKey && pressedKey?.type != KeyType.BACKSPACE
+                    val sliding = key !== pressedKey && pressedKey?.type != KeyType.BACKSPACE &&
+                        key?.type != KeyType.SUGGESTION
                     if (sliding && key?.type != KeyType.BACKSPACE) press(key)
                 }
             }
@@ -434,6 +478,19 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
             MotionEvent.ACTION_CANCEL -> cancelPress()
         }
         return true
+    }
+
+    /** Follows a finger that went down on the suggestion bar; a small movement is still a tap. */
+    private fun scrollStrip(x: Float) {
+        if (!isStripScrolling) {
+            if (abs(x - stripTouchX) < touchSlop) return
+            isStripScrolling = true
+            pressedKey = null
+        }
+        stripScroll += stripTouchX - x
+        stripTouchX = x
+        layoutSuggestions()
+        invalidate()
     }
 
     private fun press(key: SoftKey?) {
@@ -476,6 +533,8 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
         removeCallbacks(repeatRunnable)
         activePointerId = MotionEvent.INVALID_POINTER_ID
         pressedKey = null
+        isStripTouched = false
+        isStripScrolling = false
         hidePopup()
         invalidate()
     }
@@ -500,6 +559,8 @@ class KeyboardView(context: Context, private val listener: Listener) : View(cont
     }
 
     companion object {
-        const val SUGGESTION_SLOTS = 3
+        /** How many suggestions fit in the bar; the cut-off fourth shows that it scrolls sideways. */
+        const val VISIBLE_SUGGESTIONS = 3.3f
+        const val MAX_SUGGESTIONS = 15
     }
 }

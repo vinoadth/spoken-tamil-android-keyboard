@@ -1,0 +1,72 @@
+# Endings the keyboard adds to a complete word by itself, on top of the forms in the SST database.
+#
+# id     name of the ending
+# tags   which kinds of word take it (tag names from build_language_model.py, * = any ending of the name)
+# person only for these person ids, comma separated (- = no condition)
+# from   the end of the word that is replaced
+# to     what replaces it
+# source where the book (or data/junctions.csv) states or shows it
+#
+# Only joins the book states or shows are listed. A join that is missing here (for example the
+# whether ending -ó on a -láŋ form) is missing on purpose: the keyboard then offers nothing.
+id	tags	person	from	to	source
+question	v.past,v.pres,v.hab,v.wont	1sg	àŋ	àná	ch4 questions_interrogative: teriyìŗàná
+question	v.past,v.pres,v.hab,v.wont	3sg_m	áŋ	áná	ch4 questions_interrogative: varùváná
+question	v.past,v.pres,v.hab,v.wont	3sg_f	á	áļá	author 2026-12-22: varùváļá
+question	v.past,v.pres,v.hab,v.wont	1pl	óŋ	ómá	ch2 informal_chat_challenges: pésùvómá
+question	v.past,v.pres,v.hab,v.wont	2sg	à	iyá	ch4 questions_interrogative: varùviyá
+question	v.past,v.pres,v.hab,v.wont	2pl	íňga	íňgaļá	data: páttíňgaļá
+question	v.past,v.pres,v.hab,v.wont	3pl	áňga	áňgaļá	data: tarùváňgaļá
+question	v.past,v.pres,v.hab,v.wont	3sg_resp	árù	árá	junctions filler_drop; data: eḑùttárá
+question	v.past.n	-	ĉĉì	ĉĉá	junctions filler_drop; data: irùǹdùĉĉá
+question	v.pres.n	-	dù	dá	junctions filler_drop; data: kékkùdá
+question	v.hab.n,v.need,v.modal	-	uŋ	umá	data: varumá, paņņaņumá, véņumá
+question	v.perm	-	láŋ	lámá	ch4 asking_permission: varalámá
+question	v.neg	-	là	làyá	ch4 dubitative_o: illàyá
+question	n.nom	-	à	àyá	ch4 human_person_endings: maǯàyá, vélàyá
+question	n.nom	-	ù	á	author 2026-12-22: víḑá
+question	n.nom	-	oŋ	amá	author 2026-12-22: maramá
+question	n.nom	-	aŋ	aná	author 2026-12-22: payyaná
+question	n.nom	-	i	iyá	author 2026-12-22: vaǯiyá
+whether	v.past,v.pres,v.hab,v.wont	1sg	àŋ	ànó	author 2026-12-22: varùvànó
+whether	v.past,v.pres,v.hab,v.wont	3sg_m	áŋ	ánó	ch4 dubitative_o: varùvánó, máţţánó
+whether	v.neg	-	là	làyó	ch4 dubitative_o: sollalàyó
+whether	v.past,v.pres,v.hab,v.wont	1pl	óŋ	ómó	author 2026-12-22: varùvómó
+whether	v.past,v.pres,v.hab,v.wont	2sg	à	iyó	author 2026-12-22: varùviyó
+whether	v.past,v.pres,v.hab,v.wont	2pl	íňga	íňgaļó	author 2026-12-22: varùvíňgaļó
+whether	v.past,v.pres,v.hab,v.wont	3sg_f	á	áļó	author 2026-12-22: varùváļó
+whether	v.past,v.pres,v.hab,v.wont	3sg_resp	árù	áró	author 2026-12-22: varùváró
+whether	v.past,v.pres,v.hab,v.wont	3pl	áňga	áňgaļó	author 2026-12-22: varùváňgaļó
+quote	v.past,v.pres,v.hab,v.wont	1sg	àŋ	æŋnù	ch4 tiny_verb_nu: vaŗæŋnù
+quote	v.past,v.pres,v.hab,v.wont	2sg	à	ænù	ch4 tiny_verb_nu: vaŗænù
+quote	v.past,v.pres,v.hab,v.wont	3sg_m	áŋ	áŋnù	ch4 tiny_verb_nu: varùváŋnù
+quote	v.past,v.pres,v.hab,v.wont	3sg_f	á	ánù	ch4 tiny_verb_nu: varùvánù
+quote	v.past,v.pres,v.hab,v.wont	1pl	óŋ	óŋnù	junctions inu_short
+quote	v.past,v.pres,v.hab,v.wont	3sg_resp	ù	ùnù	ch4 tiny_verb_nu (ù + ì melt into one)
+quote	v.hab.n,v.need,v.modal	-	uŋ	uŋnù	junctions inu_short; data: eḑùkkuŋnù, paņņaņuŋnù
+quote	v.perm	-	láŋ	láŋnù	junctions inu_short
+quote	v.neg	-	là	lænù	junctions ae_merge
+quote	v.past,v.pres,v.hab,v.wont	2pl	íňga	íňganù	author 2026-12-22: varùvíňganù
+quote	v.past,v.pres,v.hab,v.wont	3pl	áňga	áňganù	author 2026-12-22: varùváňganù
+quote	n.nom,adj,adv,intj	-	i	ínù	author 2026-12-22: sarínù
+quote	n.nom	-	à	ænù	ch4 tiny_verb_nu (à + ì melt into æ)
+quote	n.nom	-	ù	ùnù	ch4 tiny_verb_nu (ù + ì melt into one)
+quote	n.nom	-	ŋ	ŋnù	junctions inu_short
+if	n.nom,p.nom	-	ù	ùná	ch4 tiny_verb_nu: adùná
+if	v.past,v.pres,v.hab,v.wont	1sg	àŋ	æŋná	author 2026-12-22: viţţùţţæŋná
+if	v.past,v.pres,v.hab,v.wont	2sg	à	æná	ch4 tiny_verb_nu (à + ì melt into æ)
+if	v.past,v.pres,v.hab,v.wont	3sg_m	áŋ	áŋná	junctions inu_short
+if	v.past,v.pres,v.hab,v.wont	1pl	óŋ	óŋná	junctions inu_short; data: paḑiĉĉóŋná
+if	v.past,v.pres,v.hab,v.wont	3sg_f	á	áná	ch4 tiny_verb_nu (ì drops after a long vowel)
+if	v.past,v.pres,v.hab,v.wont	3sg_resp	ù	ùná	ch4 tiny_verb_nu (ù + ì melt into one)
+if	v.hab.n,v.need,v.modal	-	uŋ	uŋná	junctions inu_short: véņuŋná
+if	v.past,v.pres,v.hab,v.wont	2pl	íňga	íňganá	ná = nù + á; author 2026-12-22: varùvíňganù
+if	v.past,v.pres,v.hab,v.wont	3pl	áňga	áňganá	ná = nù + á; author 2026-12-22: varùváňganù
+also	n.nom,n.obj,n.loc,n.ins,n.soc,p.obj,p.loc,p.ins,p.soc	-	à	àyuŋ	data: adùlàyuŋ, meséjayuŋ
+also	n.nom,n.dat,p.dat	-	ù	uŋ	suffixes clitic_um: elláttùkkuŋ
+also	n.nom	-	oŋ	amuŋ	data: joramuŋ, prayójanamuŋ
+also	n.nom	-	i	iyuŋ	author 2026-12-22: vaǯiyuŋ
+also	n.nom	-	aŋ	anuŋ	data: payyanuŋ
+progressive	v.conv	-	i	ikţù	ch4 tiny_verb_ku: pésikţù
+progressive	v.conv	-	ù	ùkţù	ch4 tiny_verb_ku: vaǹdùkţù
+let	v.inf	-	a	aţţuŋ	ch4 hortative_lang_ttung: varaţţuŋ, pésaţţuŋ

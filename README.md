@@ -30,6 +30,8 @@ romanization. The layout is a port of the X11 `in(tam_sst)` keyboard layout.
 - **⇧ Shift**: tap once for a single upper-case letter; double-tap for caps lock.
 - **Long-press** a letter to pick any of its characters, including the plain
   ASCII letter shown in the key's corner.
+- **Long-press** `.` for the two dots below a letter (`◌̤`, typed after the
+  letter), and `[` or `]` on the ?123 page for `〔` and `〕`.
 - **🌐 Globe**: tap to return to your previous keyboard; long-press to choose
   another keyboard. Hidden when no other keyboard is enabled.
 - **?123**: numbers and symbols.
@@ -46,20 +48,22 @@ letter. Long-press a key to reach its diacritic forms.
 
 | Letter | IPA | Sound |
 | :----: | :-: | ----- |
-| a | `a`  | short open vowel |
+| a | `a` | short open vowel |
 | á | `aː` | long open vowel |
-| i | `i`  | short close front vowel |
+| i | `i` | short close front vowel |
 | í | `iː` | long close front vowel |
-| u | `u`  | short close back rounded vowel |
+| u | `u` | short close back rounded vowel |
 | ú | `uː` | long close back rounded vowel |
-| e | `e̞`  | short mid front vowel |
+| e | `e̞` | short mid front vowel |
 | é | `e̞ː` | long mid front vowel |
-| o | `o̞`  | short mid back rounded vowel |
+| o | `o̞` | short mid back rounded vowel |
 | ó | `o̞ː` | long mid back rounded vowel |
-| à | `æ̆`  | ultra-short near-open front vowel |
+| à | `æ` | short near-open front vowel |
 | æ | `æː` | long near-open front vowel |
-| ì | `y̆`  | ultra-short close front rounded vowel |
-| ù | `ɯ̆`  | ultra-short close back unrounded vowel |
+| ì | `y̆` | ultra-short close front rounded vowel |
+| ù | `ɯ̆` | ultra-short close back unrounded vowel |
+
+> Note on ù: right before or after r, l, ļ, ǯ or v, ù is not ultra-short but a normal short [ɯ], as in meǯùgùvatti [meɻɯɡɯʋat̪ːi] and muǹdùri [mun̪d̪ɯɾi].
 
 ### Consonants
 
@@ -70,53 +74,49 @@ nasals, fricatives, approximants, and rhotics.
 
 | Letter | IPA | Sound |
 | :----: | :-: | ----- |
-| k | `k`   | voiceless velar stop |
-| g | `ɡ`   | voiced velar stop |
-| ĉ | `t͡ʃ`  | voiceless post-alveolar affricate |
-| j | `d͡ʒ`  | voiced post-alveolar affricate |
-| ţ | `ʈ`   | voiceless retroflex stop |
-| ḑ | `ɖ`   | voiced retroflex stop |
-| t | `t̪`   | voiceless dental stop |
-| d | `d̪`   | voiced dental stop |
-| p | `p`   | voiceless bilabial stop |
-| b | `b`   | voiced bilabial stop |
+| k | `k` | voiceless velar stop |
+| g | `ɡ` | voiced velar stop |
+| ĉ | `tʃ` | voiceless post-alveolar affricate |
+| j | `dʒ` | voiced post-alveolar affricate |
+| ţ | `ʈ` | voiceless retroflex stop |
+| ḑ | `ɖ` | voiced retroflex stop |
+| t | `t̪` | voiceless dental stop |
+| d | `d̪` | voiced dental stop |
+| p | `p` | voiceless bilabial stop |
+| b | `b` | voiced bilabial stop |
 
 #### Nasals, fricatives, approximants, and rhotics
 
 | Letter | IPA | Sound |
 | :----: | :-: | ----- |
-| m | `m`   | bilabial nasal |
-| ǹ | `n̪`   | dental nasal |
-| n | `n`   | alveolar nasal |
-| ņ | `ɳ`   | retroflex nasal |
-| ñ | `ɲ`   | palatal nasal |
-| ň | `ŋ`   | velar nasal |
-| f | `f`   | voiceless labiodental fricative |
-| ğ | `ʋ`   | voiced labiodental approximant |
-| s | `s`   | voiceless alveolar fricative |
-| z | `z`   | voiced alveolar fricative |
-| ş | `ʂ`   | voiceless retroflex fricative |
-| h | `h`   | voiceless glottal fricative |
-| v | `w`   | labial–velar approximant |
-| y | `j`   | palatal approximant |
-| r | `ɾ`   | alveolar tap |
-| ŗ | `r`   | alveolar trill |
-| l | `l`   | alveolar lateral approximant |
-| ļ | `ɭ`   | retroflex lateral approximant |
-| ǯ | `ɻ`   | retroflex approximant |
+| m | `m` | bilabial nasal |
+| ǹ | `n̪` | dental nasal |
+| n | `n` | alveolar nasal |
+| ņ | `ɳ` | retroflex nasal |
+| ñ | `ɲ` | palatal nasal |
+| ň | `ŋ` | velar nasal (the ng in English sing) |
+| ŋ | `Ṽ` | nasalisation of the preceding vowel (word-final; no consonant is pronounced) |
+| f | `f` | voiceless labiodental fricative |
+| ğ | `w` | labial–velar approximant (or [ɡ]) |
+| s | `s` | voiceless alveolar fricative |
+| z | `z` | voiced alveolar fricative |
+| ş | `ʂ` | voiceless retroflex fricative |
+| h | `h` | voiceless glottal fricative |
+| v | `ʋ` | voiced labiodental approximant (lower lip touching upper front teeth) |
+| y | `j` | palatal approximant |
+| r | `ɾ` | alveolar tap |
+| ŗ | `r` | alveolar trill |
+| l | `l` | alveolar lateral approximant |
+| ļ | `ɭ` | retroflex lateral approximant |
+| ǯ | `ɻ` | retroflex approximant |
 
-> **Note on `ğ`:** `ğ` can be pronounced two ways — by default as `ʋ`, but it can
-> also be pronounced as `ɡ`, because native speakers generally do not perceive a
-> distinct difference between them in conversational contexts.
+> Note on ğ: ğ is normally pronounced [w], with rounded lips and no teeth touching. If someone pronounces it as [ɡ], listeners do not perceive any difference. In careful or formal reading you may also hear [ɣ], a soft sound made at the back of the mouth.
 
-### Nasal vowels
+### Nasal vowels and nasal clusters
 
-Spoken Tamil often nasalises a vowel instead of pronouncing a full nasal
-consonant. Two spellings trigger this, and in both the nasalisation shows up in
-IPA as a tilde over the vowel (◌̃):
+A nasal letter does one of two things: ŋ nasalises the vowel before it, and every other nasal letter is a real consonant.
 
-1. **Vowel + `ŋ`** — a `ŋ` written after a vowel is not a separate consonant. It
-   nasalises the vowel before it while keeping that vowel's quality and length:
+1. Vowel + ŋ: a ŋ written after a vowel is not a separate consonant. It nasalises the vowel before it, shown in IPA as a tilde (◌̃), and keeps that vowel’s quality and length:
 
    | Spelling | IPA | | Spelling | IPA |
    | :------: | :-: | - | :------: | :-: |
@@ -126,21 +126,17 @@ IPA as a tilde over the vowel (◌̃):
    | éŋ | `ẽ̞ː` | | | |
    | oŋ | `õ̞`  | | | |
 
-2. **Vowel + `ň` + `g`** — on its own `ň` is the velar nasal `ŋ`. But when it
-   stands between a vowel and `g`, the vowel is nasalised and a full `ɡ` still
-   follows. (The palatal nasal `ñ` is distinct: it is always followed by `j` as
-   `ñj`, never by `g`.)
+2. Nasal + stop: both consonants are pronounced. Do not mix up ŋ and ň: ň is a real ng sound, as in English sing.
 
-   | Spelling | IPA | | Spelling | IPA |
-   | :------: | :--: | - | :------: | :--: |
-   | aňg | `ãɡ`  | | óňg | `õ̞ːɡ` |
-   | áňg | `ãːɡ` | | uňg | `ũɡ`  |
-   | eňg | `ẽ̞ɡ`  | | | |
-   | éňg | `ẽ̞ːɡ` | | | |
-   | oňg | `õ̞ɡ`  | | | |
+   | Spelling | IPA | Example |
+   | :------: | :-: | ------- |
+   | ňg | `ŋɡ` | saňgùli [saŋɡɯli], chain |
+   | ñj | `ɲd͡ʒ` | árañjù [aːɾaɲd͡ʒɯ̆], orange |
+   | ņḑ | `ɳɖ` | naņḑù [naɳɖɯ̆], crab |
+   | ǹd | `n̪d̪` | paǹdù [pan̪d̪ɯ̆], ball |
+   | mb | `mb` | uḑumbù [uɖumbɯ̆], monitor lizard |
 
-For example, **avaŋ** is `/awã/`, **póňgà** is `/põ̞ːɡæ̆/`, and **varùváŋ** is
-`/waɾɯ̆wãː/`.
+For example, avaŋ is [aʋã] and maroŋ is [maɾõ̞].
 
 ### Complete alphabetical order
 
@@ -190,46 +186,46 @@ IPA pronunciations and meanings.
 | úñjal | `[uːɲd͡ʒal]` | swing |
 | eŗumbù | `[erumbɯ̆]` | ant |
 | éņi | `[eːɳi]` | ladder |
-| odaḑù | `[od̪aɖɯ̆]` | lips |
-| kaìŗù | `[kay̆rɯ̆]` | rope |
+| odaḑù | `[o̞d̪aɖɯ̆]` | lips |
+| kayìŗù | `[kay̆rɯ̆]` | rope |
 | karaḑi | `[kaɾaɖi]` | bear |
 | kiļi | `[kiɭi]` | parrot |
 | kúḑù | `[kuːɖɯ̆]` | nest |
-| kogà | `[kogæ̆]` | cave |
-| koḑi | `[koɖi]` | flag |
+| kogà | `[ko̞gæ]` | cave |
+| koḑi | `[ko̞ɖi]` | flag |
 | jáḑi | `[d͡ʒaːɖi]` | jar |
 | jeţţù | `[d͡ʒeʈːɯ̆]` | jet |
 | taţţù | `[t̪aʈːɯ̆]` | plate |
-| paţţáŋ púĉĉi | `[paʈːaː̃ puːt͡ʃːi]` | butterfly |
-| paţţoŋ | `[paʈːõ]` | kite |
+| paţţáŋ púĉĉi | `[paʈːaː̃ puːtʃːi]` | butterfly |
+| paţţoŋ | `[paʈːõ̞]` | kite |
 | paǹdù | `[pan̪d̪ɯ̆]` | ball |
-| pánà | `[paːnæ̆]` | pot |
-| pæņţù | `[pæɳʈɯ̆]` | pants |
+| pánà | `[paːnæ]` | pot |
+| pæņţù | `[pæːɳʈɯ̆]` | pants |
 | breḑḑù | `[bɾeɖːɯ̆]` | bread |
-| maroŋ | `[maɾõ]` | tree |
-| mín | `[miːn]` | fish |
-| muǹdùri | `[mun̪d̪ɯ̆ɾi]` | cashew |
-| meǯùgùvatti | `[meɻɯ̆ɡɯ̆ʋat̪ːi]` | candle |
+| maroŋ | `[maɾõ̞]` | tree |
+| mínù | `[miːnɯ̆]` | fish |
+| muǹdùri | `[mun̪d̪ɯɾi]` | cashew |
+| meǯùgùvatti | `[meɻɯɡɯʋat̪ːi]` | candle |
 | naņḑù | `[naɳɖɯ̆]` | crab |
-| nattà | `[nat̪ːæ̆]` | snail |
-| rójá | `[roːd͡ʒaː]` | rose |
+| nattà | `[nat̪ːæ]` | snail |
+| rójá | `[ro̞ːd͡ʒaː]` | rose |
 | lifţ | `[lifʈ]` | lift (elevator) |
-| vaļàyàl | `[vaɭæjæl]` | bangle |
-| váĉĉù | `[vaːt͡ʃːɯ̆]` | watch (wristwatch) |
-| váǯà | `[vaːɻæ̆]` | banana |
-| véli | `[veːli]` | fence |
-| fæn | `[fæn]` | fan |
-| şárţs | `[ʃaːɾʈs]` | shorts |
-| şú | `[ʃuː]` | shoe |
+| vaļàyal | `[ʋaɭæjal]` | bangle |
+| váĉĉù | `[ʋaːtʃːɯ̆]` | watch (wristwatch) |
+| váǯà | `[ʋaːɻæ]` | banana |
+| véli | `[ʋeːli]` | fence |
+| fænù | `[fæːnɯ̆]` | fan |
+| şárţs | `[ʂaːɾʈs]` | shorts |
+| şú | `[ʂuː]` | shoe |
 | saìkkìl | `[say̆kːyl]` | bicycle |
-| saňgùli | `[sãɡɯ̆li]` | chain |
-| siňgoŋ | `[sĩɡõ]` | lion |
-| sóļoŋ | `[soːɭõ]` | corn |
-| zíbrákrásiň | `[ziːbɾaːkɾaːsiŋ]` | zebra crossing |
+| saňgùli | `[saŋɡɯli]` | chain |
+| siňgoŋ | `[siŋɡõ̞]` | lion |
+| sóļoŋ | `[so̞ːɭõ̞]` | corn |
+| zíbrákŗásiň | `[ziːbɾaːkraːsiŋ]` | zebra crossing |
 | zú | `[zuː]` | zoo |
 | hárţs | `[haːɾʈs]` | hearts (card game) |
-| hóţţel | `[hoːʈːel]` | hotel |
-| póğádà | `[po̞ːʋaːd̪æ̆]` | don't go |
+| hóţţel | `[ho̞ːʈːel]` | hotel |
+| póğádà | `[po̞ːwaːd̪æ]` | don't go |
 
 ## Setup
 
@@ -250,30 +246,35 @@ Android 8.0 (API 26) and later.
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Building the word list
+## Word suggestions
 
-Suggestions come from `app/src/main/assets/dictionary.tsv`, one `word<TAB>frequency`
-per line. `dictionary-builder/build_dictionary.py` (Python 3, no dependencies) builds
-this list from raw Spoken Tamil text:
+The bar above the keys knows Spoken Tamil grammar. It scrolls sideways.
+
+- **While you type** it completes the word. Shift and long-press can be skipped: `vidù` finds `víḑù`.
+- **A root or a plain noun offers its other forms**, also when the stem changes:
+  `víḑù` gives `víţţùkkù`, `víţţùlà`, …; `varù` gives `vaŗàŋ`, `vara`, `vaǹdù`, ….
+- **A complete word offers endings**: `varùváŋ` gives `varùváná`, `varùváŋnù`, …. After picking a
+  suggestion, press ⌫ once to remove the space and get the endings of that word.
+- **After a space** it predicts the next word from the words before it. Verbs follow the subject:
+  `náŋ … vaŗàŋ`, `ava … vaŗá`.
+
+### Updating the words
+
+Everything comes from `app/src/main/assets/language_model.tsv`, which is generated from the Spoken Tamil
+database (`sst-lingua-data`) of the book project. That folder is only read. When the data has improved:
 
 ```bash
-python3 dictionary-builder/build_dictionary.py corpus.txt                 # writes sample-dictionary.tsv
-python3 dictionary-builder/build_dictionary.py a.txt b.txt --min-count 2  # several files, drop rare words
-python3 dictionary-builder/build_dictionary.py corpus.txt --prod=true     # writes the app's dictionary.tsv
+cd ../spoken-tamil-doc/sst-lingua-data && .venv/bin/python tools/build_duckdb.py   # refresh build/sst.duckdb
+cd - && make language-model        # rebuild the suggestions; SST_DATA=/path if the folder is elsewhere
+make test                          # check the new file
+make prediction-quality            # optional: measure it on sentences left out of the model
 ```
 
-- Only words made entirely of letters on this keyboard are kept. Tamil-script words,
-  emoji, digits, punctuation, URLs, e-mail addresses and @mentions are dropped.
-- Frequency is the number of times a word occurs across all input files. Each word
-  is written once; the keyboard ranks suggestions by frequency, so the file is not sorted.
-- Words are lowercased by default. With `--keep-case`, spellings that differ only in
-  case are merged into the most frequent one.
-- `--min-length` (default 2) drops shorter words; `--min-count` (default 1) drops rarer ones.
+The DuckDB file and the Neo4j graph are built from the same data files, so DuckDB is enough here.
 
-By default the output is a draft, `sample-dictionary.tsv` in the project root
-(git-ignored), which `./gradlew testDebugUnitTest` validates when present.
-Pass `--prod=true` (or just `--prod`) to overwrite `app/src/main/assets/dictionary.tsv`
-directly so the next build ships the new words; `-o FILE` writes anywhere else.
+- Forms the author has not checked yet are included with a lower weight.
+- `dictionary-builder/endings.tsv` lists the endings the keyboard joins to a word by itself (question
+  `-á`, quote `-ìnù`, …), each with the place in the book that shows the join. Add a row to teach it another.
 
 ## Privacy
 
