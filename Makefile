@@ -5,7 +5,10 @@ DIST := dist
 # Pass increase-version=false to build a release without bumping the version.
 increase-version ?= true
 
-.PHONY: help debug release install test clean version bump-version
+# The Spoken Tamil database that the word suggestions are built from (read only).
+SST_DATA ?= ../spoken-tamil-doc/sst-lingua-data
+
+.PHONY: help language-model prediction-quality debug release install test clean version bump-version
 
 help:
 	@echo "make release                        Bump version, build release APK + AAB into $(DIST)/, then commit + git-tag the new version"
@@ -13,6 +16,8 @@ help:
 	@echo "make debug                          Build debug APK into $(DIST)/"
 	@echo "make install                        Install debug build on a connected device"
 	@echo "make test                           Run unit tests"
+	@echo "make language-model                 Rebuild the word suggestions from the Spoken Tamil database in SST_DATA"
+	@echo "make prediction-quality             Measure the word suggestions on sentences left out of the model"
 	@echo "make version                        Show current version"
 	@echo "make bump-version                   Bump version without building"
 	@echo "make clean                          Remove build outputs"
@@ -69,6 +74,17 @@ debug:
 
 install:
 	$(GRADLE) installDebug
+
+language-model:
+	$(abspath $(SST_DATA))/.venv/bin/python dictionary-builder/build_language_model.py --data $(abspath $(SST_DATA))
+
+# Builds a model without every 8th sentence and reports how well it predicts those.
+prediction-quality:
+	@mkdir -p build/prediction-quality
+	$(abspath $(SST_DATA))/.venv/bin/python dictionary-builder/build_language_model.py --data $(abspath $(SST_DATA)) \
+		--holdout 8 --holdout-file build/prediction-quality/holdout.txt -o build/prediction-quality/model.tsv
+	SST_QUALITY_DIR=$(abspath build/prediction-quality) $(GRADLE) testDebugUnitTest --tests '*PredictionQualityTest' --rerun
+	@cat build/prediction-quality/report.txt
 
 test:
 	$(GRADLE) testDebugUnitTest

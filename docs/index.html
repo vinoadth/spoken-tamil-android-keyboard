@@ -48,7 +48,7 @@
   <p class="meta">
     <strong>Standard Spoken Tamil Keyboard</strong>
     (<code>com.standardspokentamil.spokentamilkeyboard</code>)<br>
-    Last updated: 30 September 2026
+    Last updated: 22 December 2026
   </p>
 
   <p>
@@ -81,10 +81,14 @@
   </p>
   <ul>
     <li>The app does <strong>not</strong> save, log, or upload the text you type.</li>
-    <li>Word suggestions are produced from a fixed dictionary that is bundled
-      inside the app (<code>dictionary.tsv</code>). This dictionary is read-only
-      and is <strong>not</strong> personalized, updated, or built from anything
-      you type.</li>
+    <li>Word suggestions are produced from a fixed language model that is bundled
+      inside the app (<code>language_model.tsv</code>). It is read-only and is
+      <strong>not</strong> personalized, updated, or built from anything you
+      type.</li>
+    <li>To suggest the next word, the app reads the few words directly before the
+      cursor in the text field you are typing in. They are used in memory for
+      that suggestion only. This is not done in password, e-mail address, or web
+      address fields.</li>
     <li>The app has <strong>no</strong> learning/personal-dictionary feature that
       records your words, and it does not retain typed text after it is passed to
       the app you are typing in.</li>

@@ -10,13 +10,16 @@ class TamSstLayoutTest {
 
     @Test
     fun matchesX11Values() {
-        val keys = TamSstLayout.letterKeys.associateBy { it.id }
+        val keys = (TamSstLayout.letterKeys + TamSstLayout.punctuation).associateBy { it.id }
         fun levels(id: String) = keys.getValue(id).let { listOf(it.base, it.shift, it.alt, it.altShift) }
 
         assertEquals(listOf("\u01F9", "\u0146", "q", "Q"), levels("AD01"))
         assertEquals(listOf("s", "\u015F", "\u015B", "S"), levels("AC02"))
         assertEquals(listOf("\u00E0", "\u00E6", "x", "X"), levels("AB02"))
         assertEquals(listOf("l", "\u013C", "l", "L"), levels("AC09"))
+        assertEquals(listOf("[", "{", "\u3014", null), levels("AD11"))
+        assertEquals(listOf("]", "}", "\u3015", null), levels("AD12"))
+        assertEquals(listOf(".", ">", "\u0324", null), levels("AB09"))
     }
 
     @Test
@@ -55,9 +58,9 @@ class TamSstLayoutTest {
     }
 
     @Test
-    fun nonLetterKeysHaveTwoLevels() {
+    fun nonLetterKeysHaveTwoLevelsExceptBracketsAndPeriod() {
         for (key in TamSstLayout.numberRow + TamSstLayout.punctuation) {
-            assertNull(key.id, key.alt)
+            if (key.id !in setOf("AD11", "AD12", "AB09")) assertNull(key.id, key.alt)
             assertNull(key.id, key.altShift)
         }
     }

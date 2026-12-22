@@ -67,9 +67,9 @@ android {
 }
 
 tasks.withType<Test>().configureEach {
-    // Word lists read by the dictionary file tests; declared so edits re-run the tests.
-    inputs.files("src/main/assets/dictionary.tsv", rootProject.file("sample-dictionary.tsv"))
-        .withPropertyName("dictionaryFiles")
+    // Read by the language model tests; declared so a new model re-runs them.
+    inputs.files("src/main/assets/language_model.tsv")
+        .withPropertyName("languageModel")
         .withPathSensitivity(PathSensitivity.RELATIVE)
     testLogging {
         events("failed")

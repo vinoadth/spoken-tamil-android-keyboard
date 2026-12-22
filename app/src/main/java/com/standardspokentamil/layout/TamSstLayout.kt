@@ -4,7 +4,7 @@ package com.standardspokentamil.layout
  * One key of the X11 `in(tam_sst)` layout.
  *
  * [base] and [shift] are XKB levels 1 and 2; [alt] and [altShift] are levels 3 and 4
- * (reached via the ABC layer or long-press). Keys with only two levels leave them null.
+ * (reached via long-press). Keys with fewer levels leave them null.
  */
 data class KeyDef(
     val id: String,
@@ -70,16 +70,16 @@ object TamSstLayout {
         KeyDef("TLDE", "`", "~"),
         KeyDef("AE11", "-", "_"),
         KeyDef("AE12", "=", "+"),
-        KeyDef("AD11", "[", "{"),
-        KeyDef("AD12", "]", "}"),
+        KeyDef("AD11", "[", "{", "\u3014"),
+        KeyDef("AD12", "]", "}", "\u3015"),
         KeyDef("AC10", ";", ":"),
         KeyDef("AC11", "'", "\""),
         KeyDef("BKSL", "\\", "|"),
         KeyDef("AB08", ",", "<"),
-        KeyDef("AB09", ".", ">"),
+        KeyDef("AB09", ".", ">", "\u0324"),
         KeyDef("AB10", "/", "?"),
     )
 
-    /** The four-level letter keys, i.e. the keys whose X11 definition uses AltGr. */
+    /** The four-level letter keys, i.e. the keys that carry an SST letter and a plain ASCII letter. */
     val letterKeys: List<KeyDef> = topRow + homeRow + bottomRow
 }

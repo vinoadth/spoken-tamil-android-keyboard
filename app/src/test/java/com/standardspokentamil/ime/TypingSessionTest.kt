@@ -35,6 +35,14 @@ class TypingSessionTest {
             if (text.isNotEmpty()) text.setLength(text.offsetByCodePoints(text.length, -1))
         }
 
+        override fun deleteBefore(length: Int) = text.setLength(text.length - length)
+
+        var after = ""
+        var selected = false
+
+        override fun textAroundCursor() =
+            if (selected) null else TypingSession.Surroundings(text.toString(), after)
+
         private fun replaceComposing(replacement: String): Int {
             val start = composing?.first ?: text.length
             text.replace(start, text.length, replacement)
@@ -47,6 +55,9 @@ class TypingSessionTest {
     private lateinit var editor: FakeEditor
     private lateinit var session: TypingSession
     private val queries = mutableListOf<String>()
+    private var lastContext: List<String> = emptyList()
+
+    private val nextWords = listOf("next1", "next2")
     private var suggestions: List<String> = emptyList()
 
     @Before
@@ -54,7 +65,10 @@ class TypingSessionTest {
         editor = FakeEditor()
         session = TypingSession(
             editor,
-            suggest = { queries += it; listOf("${it}1", "${it}2") },
+            suggest = { context, typed ->
+                lastContext = context.words
+                if (typed.isEmpty()) nextWords else listOf("${typed}1", "${typed}2").also { queries += typed }
+            },
             onSuggestions = { suggestions = it },
         )
         session.suggestionsEnabled = true
@@ -79,13 +93,14 @@ class TypingSessionTest {
     }
 
     @Test
-    fun spaceEndsTheWordAndClearsSuggestions() {
+    fun spaceEndsTheWordAndSuggestsTheNextOne() {
         type("a", "v", " ")
         assertEquals("av ", editor.text.toString())
         assertNull(editor.composing)
         assertEquals(1, editor.finishCalls)
         assertEquals("", session.composingWord)
-        assertEquals(emptyList<String>(), suggestions)
+        assertEquals(nextWords, suggestions)
+        assertEquals(listOf("av"), lastContext)
     }
 
     @Test
@@ -94,6 +109,22 @@ class TypingSessionTest {
         assertEquals("a,b1c.", editor.text.toString())
         assertNull(editor.composing)
         assertEquals(listOf("a", "b", "c"), queries)
+    }
+
+    @Test
+    fun combiningMarkStaysInTheWordAndIsDeletedFirst() {
+        type("b", "\u0324", "a")
+        assertEquals("b\u0324a", session.composingWord)
+        session.backspace()
+        session.backspace()
+        assertEquals("b", editor.text.toString())
+    }
+
+    @Test
+    fun tortoiseShellBracketsEndTheWord() {
+        type("\u3014", "a", "\u3015")
+        assertEquals("\u3014a\u3015", editor.text.toString())
+        assertNull(editor.composing)
     }
 
     @Test
@@ -120,7 +151,7 @@ class TypingSessionTest {
         assertEquals("", editor.text.toString())
         assertNull(editor.composing)
         assertEquals(1, editor.finishCalls)
-        assertEquals(emptyList<String>(), suggestions)
+        assertEquals(nextWords, suggestions)
     }
 
     @Test
@@ -148,7 +179,7 @@ class TypingSessionTest {
         assertEquals("hi avan ", editor.text.toString())
         assertNull(editor.composing)
         assertEquals("", session.composingWord)
-        assertEquals(emptyList<String>(), suggestions)
+        assertEquals(nextWords, suggestions)
     }
 
     @Test
@@ -172,6 +203,7 @@ class TypingSessionTest {
     @Test
     fun movingTheCursorAwayFinishesTheWord() {
         type("a", "b")
+        editor.after = "b"
         session.onSelectionChanged(1, 1, 0, 2)
         assertEquals("", session.composingWord)
         assertEquals(1, editor.finishCalls)
@@ -190,19 +222,61 @@ class TypingSessionTest {
     @Test
     fun composingRemovedByTheAppForgetsTheWord() {
         type("a", "b")
+        editor.text.clear()
         session.onSelectionChanged(0, 0, -1, -1)
         assertEquals("", session.composingWord)
         assertEquals(0, editor.finishCalls)
+        assertEquals(nextWords, suggestions)
+    }
+
+    @Test
+    fun movingTheCursorWithoutAWordSuggestsForTheNewPlace() {
+        type("a", " ")
+        suggestions = emptyList()
+        editor.text.append("b ")
+        session.onSelectionChanged(4, 4, -1, -1)
+        assertEquals(nextWords, suggestions)
+        assertEquals(listOf("a", "b"), lastContext)
+        assertEquals(1, editor.finishCalls)
+    }
+
+    @Test
+    fun nothingIsSuggestedInsideAWordOrForSelectedText() {
+        editor.text.append("a")
+        editor.after = "b"
+        session.onSelectionChanged(1, 1, -1, -1)
+        assertEquals(emptyList<String>(), suggestions)
+        editor.after = ""
+        editor.selected = true
+        session.onSelectionChanged(0, 1, -1, -1)
         assertEquals(emptyList<String>(), suggestions)
     }
 
     @Test
-    fun selectionChangesWithoutAWordAreIgnored() {
-        type("a", " ")
-        suggestions = listOf("sentinel")
-        session.onSelectionChanged(0, 0, -1, -1)
-        assertEquals(listOf("sentinel"), suggestions)
-        assertEquals(1, editor.finishCalls)
+    fun deletingTheSpaceAfterAPickOffersEndingsForThatWord() {
+        type("a")
+        session.pickSuggestion("avan")
+        session.backspace()
+        assertEquals(listOf("avan1", "avan2"), suggestions)
+        session.pickSuggestion("avanukku")
+        assertEquals("avanukku ", editor.text.toString())
+    }
+
+    @Test
+    fun typingRightAfterAWordContinuesIt() {
+        editor.text.append("hi avan")
+        type("u")
+        assertEquals("hi avanu", editor.text.toString())
+        assertEquals("avanu", editor.composingText)
+        assertEquals(listOf("hi"), lastContext)
+    }
+
+    @Test
+    fun typingInsideAWordDoesNotTakeOverItsStart() {
+        editor.text.append("av")
+        editor.after = "an"
+        type("u")
+        assertEquals("u", editor.composingText)
     }
 
     @Test
@@ -223,10 +297,11 @@ class TypingSessionTest {
     @Test
     fun resetForgetsTheWordWithoutTouchingTheField() {
         type("a", "b")
+        editor.text.clear()
         session.reset()
         assertEquals("", session.composingWord)
         assertEquals(0, editor.finishCalls)
-        assertEquals(emptyList<String>(), suggestions)
+        assertEquals(nextWords, suggestions)
     }
 
     @Test
@@ -252,12 +327,12 @@ class TypingSessionTest {
     }
 
     @Test
-    fun reenablingDoesNotRepeatTheLastWord() {
+    fun reenablingContinuesTheWordAtTheCursor() {
         type("a")
         session.suggestionsEnabled = false
         session.suggestionsEnabled = true
         type("b")
         assertEquals("ab", editor.text.toString())
-        assertEquals("b", editor.composingText)
+        assertEquals("ab", editor.composingText)
     }
 }

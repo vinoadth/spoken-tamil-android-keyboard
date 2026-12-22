@@ -2,7 +2,7 @@
 
 **App:** Standard Spoken Tamil Keyboard (`com.standardspokentamil.spokentamilkeyboard`)
 
-**Last updated:** 30 September 2026
+**Last updated:** 22 December 2026
 
 Standard Spoken Tamil Keyboard ("the app", "we") is an on-screen keyboard for
 typing Tamil in the Standard Spoken Tamil romanization. This policy explains
@@ -26,9 +26,13 @@ display them and to offer word suggestions. This processing happens entirely on
 your device, in memory, while you are typing.
 
 - The app does **not** save, log, or upload the text you type.
-- Word suggestions are produced from a fixed dictionary that is bundled inside
-  the app (`dictionary.tsv`). This dictionary is read-only and is **not**
+- Word suggestions are produced from a fixed language model that is bundled
+  inside the app (`language_model.tsv`). It is read-only and is **not**
   personalized, updated, or built from anything you type.
+- To suggest the next word, the app reads the few words directly before the
+  cursor in the text field you are typing in. They are used in memory for that
+  suggestion only. This is not done in password, e-mail address, or web address
+  fields.
 - The app has **no** learning/personal-dictionary feature that records your
   words, and it does not retain typed text after it is passed to the app you are
   typing in.
