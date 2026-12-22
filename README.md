@@ -63,7 +63,7 @@ letter. Long-press a key to reach its diacritic forms.
 | ì | `y̆` | ultra-short close front rounded vowel |
 | ù | `ɯ̆` | ultra-short close back unrounded vowel |
 
-> Note on ù: right before or after r, l, ļ, ǯ or v, ù is not ultra-short but a normal short [ɯ], as in meǯùgùvatti [meɻɯɡɯʋat̪ːi] and muǹdùri [mun̪d̪ɯɾi].
+> Note on ù: right before or after r, l, ļ, ǯ or v, ù is not ultra-short but a normal short [ɯ], as in meǯùgùvatti [me̞ɻɯɡɯʋat̪ːi] and muǹdùri [mun̪d̪ɯɾi].
 
 ### Consonants
 
@@ -76,8 +76,8 @@ nasals, fricatives, approximants, and rhotics.
 | :----: | :-: | ----- |
 | k | `k` | voiceless velar stop |
 | g | `ɡ` | voiced velar stop |
-| ĉ | `tʃ` | voiceless post-alveolar affricate |
-| j | `dʒ` | voiced post-alveolar affricate |
+| ĉ | `t͡ʃ` | voiceless post-alveolar affricate |
+| j | `d͡ʒ` | voiced post-alveolar affricate |
 | ţ | `ʈ` | voiceless retroflex stop |
 | ḑ | `ɖ` | voiced retroflex stop |
 | t | `t̪` | voiceless dental stop |
@@ -184,36 +184,36 @@ IPA pronunciations and meanings.
 | uḑumbù | `[uɖumbɯ̆]` | monitor lizard |
 | uļi | `[uɭi]` | awl |
 | úñjal | `[uːɲd͡ʒal]` | swing |
-| eŗumbù | `[erumbɯ̆]` | ant |
-| éņi | `[eːɳi]` | ladder |
+| eŗumbù | `[e̞rumbɯ̆]` | ant |
+| éņi | `[e̞ːɳi]` | ladder |
 | odaḑù | `[o̞d̪aɖɯ̆]` | lips |
 | kayìŗù | `[kay̆rɯ̆]` | rope |
 | karaḑi | `[kaɾaɖi]` | bear |
 | kiļi | `[kiɭi]` | parrot |
 | kúḑù | `[kuːɖɯ̆]` | nest |
-| kogà | `[ko̞gæ]` | cave |
+| kogà | `[ko̞ɡæ]` | cave |
 | koḑi | `[ko̞ɖi]` | flag |
 | jáḑi | `[d͡ʒaːɖi]` | jar |
-| jeţţù | `[d͡ʒeʈːɯ̆]` | jet |
+| jeţţù | `[d͡ʒe̞ʈːɯ̆]` | jet |
 | taţţù | `[t̪aʈːɯ̆]` | plate |
-| paţţáŋ púĉĉi | `[paʈːaː̃ puːtʃːi]` | butterfly |
+| paţţáŋ púĉĉi | `[paʈːaː̃ puːt͡ʃːi]` | butterfly |
 | paţţoŋ | `[paʈːõ̞]` | kite |
 | paǹdù | `[pan̪d̪ɯ̆]` | ball |
 | pánà | `[paːnæ]` | pot |
 | pæņţù | `[pæːɳʈɯ̆]` | pants |
-| breḑḑù | `[bɾeɖːɯ̆]` | bread |
+| breḑḑù | `[bɾe̞ɖːɯ̆]` | bread |
 | maroŋ | `[maɾõ̞]` | tree |
 | mínù | `[miːnɯ̆]` | fish |
 | muǹdùri | `[mun̪d̪ɯɾi]` | cashew |
-| meǯùgùvatti | `[meɻɯɡɯʋat̪ːi]` | candle |
+| meǯùgùvatti | `[me̞ɻɯɡɯʋat̪ːi]` | candle |
 | naņḑù | `[naɳɖɯ̆]` | crab |
 | nattà | `[nat̪ːæ]` | snail |
 | rójá | `[ro̞ːd͡ʒaː]` | rose |
 | lifţ | `[lifʈ]` | lift (elevator) |
 | vaļàyal | `[ʋaɭæjal]` | bangle |
-| váĉĉù | `[ʋaːtʃːɯ̆]` | watch (wristwatch) |
+| váĉĉù | `[ʋaːt͡ʃːɯ̆]` | watch (wristwatch) |
 | váǯà | `[ʋaːɻæ]` | banana |
-| véli | `[ʋeːli]` | fence |
+| véli | `[ʋe̞ːli]` | fence |
 | fænù | `[fæːnɯ̆]` | fan |
 | şárţs | `[ʂaːɾʈs]` | shorts |
 | şú | `[ʂuː]` | shoe |
@@ -224,7 +224,7 @@ IPA pronunciations and meanings.
 | zíbrákŗásiň | `[ziːbɾaːkraːsiŋ]` | zebra crossing |
 | zú | `[zuː]` | zoo |
 | hárţs | `[haːɾʈs]` | hearts (card game) |
-| hóţţel | `[ho̞ːʈːel]` | hotel |
+| hóţţel | `[ho̞ːʈːe̞l]` | hotel |
 | póğádà | `[po̞ːwaːd̪æ]` | don't go |
 
 ## Setup

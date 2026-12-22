@@ -22,7 +22,7 @@
     <string name="pron_open_guide">Pronunciation guide</string>
     <string name="pron_intro">The keyboard writes Tamil in a Latin alphabet with diacritics, where each letter maps to a single Standard Spoken Tamil sound. The tables below give the IPA value of every letter. Long-press a key to reach its diacritic forms.</string>
     <string name="pron_vowels_title">Vowels</string>
-    <string name="pron_vowels_note">Note on ù: right before or after r, l, ļ, ǯ or v, ù is not ultra-short but a normal short [ɯ], as in meǯùgùvatti [meɻɯɡɯʋat̪ːi] and muǹdùri [mun̪d̪ɯɾi].</string>
+    <string name="pron_vowels_note">Note on ù: right before or after r, l, ļ, ǯ or v, ù is not ultra-short but a normal short [ɯ], as in meǯùgùvatti [me̞ɻɯɡɯʋat̪ːi] and muǹdùri [mun̪d̪ɯɾi].</string>
     <string name="pron_consonants_title">Consonants</string>
     <string name="pron_consonants_body">The consonant inventory is divided below into stops and affricates, followed by nasals, fricatives, approximants, and rhotics.</string>
     <string name="pron_consonants_stops_title">Stops and affricates</string>
