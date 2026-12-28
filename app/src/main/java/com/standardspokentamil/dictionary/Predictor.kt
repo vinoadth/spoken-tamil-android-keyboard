@@ -65,9 +65,12 @@ class Predictor(private val model: LanguageModel) {
         for (ending in model.endings) {
             val hosts = LinkedHashMap<LanguageModel.Form, String>()
             if (key.endsWith(ending.fromKey)) {
-                // Only the letters before the replaced end have to match.
-                val kept = exact.dropLast(ending.from.length)
-                model.formsWithKey(key).forEach { hosts[it] = kept }
+                // Only the letters before the replaced end have to match, unless the end was typed with Shift
+                // as another letter: varùvæ means varùvænù, not varùviyá.
+                val end = exact.takeLast(ending.from.length)
+                val meantOtherEnd = end != ending.from && end != WordNormalizer.key(end)
+                val letters = if (meantOtherEnd) exact else exact.dropLast(ending.from.length)
+                model.formsWithKey(key).forEach { hosts[it] = letters }
             }
             for (typedPart in 1..ending.toKey.length) {
                 if (!key.endsWith(ending.toKey.take(typedPart))) continue
@@ -197,7 +200,7 @@ class Predictor(private val model: LanguageModel) {
         const val THING = "3sg_n"
 
         const val SHIFT_SKIPPED = 0.5
-        const val OTHER_LETTER = 0.02
+        const val OTHER_LETTER = 0.0001
         const val OTHER_STEM = 0.5
 
         /** Endings of a word that is typed in full come before most longer words that start the same. */

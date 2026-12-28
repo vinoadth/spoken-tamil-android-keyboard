@@ -15,6 +15,8 @@ class TypingSessionTest {
         var finishCalls = 0
         var deleteCalls = 0
 
+        override fun batch(edits: () -> Unit) = edits()
+
         override fun setComposingText(text: String) {
             val start = replaceComposing(text)
             composing = if (text.isEmpty()) null else start until this.text.length
@@ -223,9 +225,10 @@ class TypingSessionTest {
     fun composingRemovedByTheAppForgetsTheWord() {
         type("a", "b")
         editor.text.clear()
+        editor.composing = null
         session.onSelectionChanged(0, 0, -1, -1)
         assertEquals("", session.composingWord)
-        assertEquals(0, editor.finishCalls)
+        assertEquals("", editor.text.toString())
         assertEquals(nextWords, suggestions)
     }
 
@@ -334,5 +337,107 @@ class TypingSessionTest {
         type("b")
         assertEquals("ab", editor.text.toString())
         assertEquals("ab", editor.composingText)
+    }
+
+    /**
+     * A text field that behaves like Android's: deleting skips the composing text, and every change is
+     * reported back later, when the keyboard may already have made the next one.
+     */
+    private class AndroidField(var text: String) : TypingSession.Editor {
+        private var composingStart = -1
+        private var batchDepth = 0
+        private var changed = false
+        val updates = ArrayDeque<IntArray>()
+
+        private fun report() {
+            changed = true
+            if (batchDepth > 0) return
+            changed = false
+            updates += intArrayOf(text.length, composingStart, if (composingStart < 0) -1 else text.length)
+        }
+
+        override fun batch(edits: () -> Unit) {
+            batchDepth++
+            edits()
+            batchDepth--
+            if (changed) report()
+        }
+
+        override fun setComposingText(text: String) {
+            val start = if (composingStart < 0) this.text.length else composingStart
+            this.text = this.text.take(start) + text
+            composingStart = if (text.isEmpty()) -1 else start
+            report()
+        }
+
+        override fun finishComposingText() {
+            if (composingStart < 0) return
+            composingStart = -1
+            report()
+        }
+
+        override fun commitText(text: String) {
+            this.text = this.text.take(if (composingStart < 0) this.text.length else composingStart) + text
+            composingStart = -1
+            report()
+        }
+
+        override fun deleteBackward() = deleteBefore(1)
+
+        override fun deleteBefore(length: Int) {
+            val end = if (composingStart < 0) text.length else composingStart
+            val start = maxOf(0, end - length)
+            text = text.removeRange(start, end)
+            if (composingStart >= 0) composingStart = start
+            report()
+        }
+
+        override fun textAroundCursor() = TypingSession.Surroundings(text, "")
+    }
+
+    /** Runs [keys] ("<" is backspace) and reports the field's changes after every [lag] keys. */
+    private fun typeInField(field: AndroidField, keys: List<String>, lag: Int, pick: String? = null) {
+        val typing = TypingSession(field, suggest = { _, _ -> emptyList() }, onSuggestions = {})
+        typing.suggestionsEnabled = true
+        fun deliver() {
+            while (field.updates.isNotEmpty()) {
+                val (cursor, start, end) = field.updates.removeFirst()
+                typing.onSelectionChanged(cursor, cursor, start, end)
+            }
+        }
+        keys.forEachIndexed { i, key ->
+            if (key == "<") typing.backspace() else typing.type(key)
+            if ((i + 1) % lag == 0) deliver()
+        }
+        deliver()
+        if (pick != null) typing.pickSuggestion(pick)
+    }
+
+    @Test
+    fun pickingAfterChangingTheLastLetterKeepsThePreviousWord() {
+        for (lag in 1..4) {
+            // varùvà was picked: delete its space and the à, then type æ.
+            val field = AndroidField("ní eppo varùvà ")
+            typeInField(field, listOf("<", "<", "æ"), lag, pick = "varùvænù")
+            assertEquals("lag $lag", "ní eppo varùvænù ", field.text)
+        }
+    }
+
+    @Test
+    fun pickingAfterChangingTheEndOfATypedWordKeepsThePreviousWord() {
+        for (lag in 1..12) {
+            val field = AndroidField("ní eppo ")
+            typeInField(field, listOf("v", "a", "r", "ù", "v", "à", "<", "æ"), lag, pick = "varùvænù")
+            assertEquals("lag $lag", "ní eppo varùvænù ", field.text)
+        }
+    }
+
+    @Test
+    fun fastTypingAndDeletingChangesOnlyTheLastWord() {
+        for (lag in 1..12) {
+            val field = AndroidField("ní")
+            typeInField(field, listOf(" ", "e", "p", " ", "v", "à", "<", "<", "æ", "ù", "<", "à", " ", "a"), lag)
+            assertEquals("lag $lag", "ní ep æà a", field.text)
+        }
     }
 }

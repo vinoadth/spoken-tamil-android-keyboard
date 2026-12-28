@@ -103,4 +103,17 @@ class PredictorTest {
         assertEquals(emptyList<String>(), suggest("", "va", 0))
         assertTrue(Predictor(LanguageModel.EMPTY).suggest(SentenceContext.EMPTY, "va", 3).isEmpty())
     }
+
+    @Test
+    fun anEndTypedWithShiftRulesOutOtherEndings() {
+        val model = """
+            V	1
+            W	varùvà	2	v.hab	2sg	50000
+            E	question	v.hab	2sg	à	iyá	900
+            E	quote	v.hab	2sg	à	ænù	100
+        """.trimIndent()
+        val verbs = Predictor(LanguageModel.parse(model.lineSequence()))
+        assertEquals("varùvænù", verbs.suggest(SentenceContext.EMPTY, "varùvæ", 15).first())
+        assertEquals(listOf("varùvà", "varùviyá", "varùvænù"), verbs.suggest(SentenceContext.EMPTY, "varùvà", 15))
+    }
 }

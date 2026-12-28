@@ -23,6 +23,16 @@ class TamSstImeService : InputMethodService(), KeyboardView.Listener {
     private var fieldAllowsSuggestions = false
 
     private val editor = object : TypingSession.Editor {
+        override fun batch(edits: () -> Unit) {
+            val ic = currentInputConnection
+            ic?.beginBatchEdit()
+            try {
+                edits()
+            } finally {
+                ic?.endBatchEdit()
+            }
+        }
+
         override fun setComposingText(text: String) {
             currentInputConnection?.setComposingText(text, 1)
         }
