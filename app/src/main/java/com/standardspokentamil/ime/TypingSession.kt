@@ -15,6 +15,9 @@ class TypingSession(
 ) {
 
     interface Editor {
+        /** Makes several [edits] as one change, so that the field reports only their result. */
+        fun batch(edits: () -> Unit)
+
         fun setComposingText(text: String)
         fun finishComposingText()
         fun commitText(text: String)
@@ -50,9 +53,11 @@ class TypingSession(
 
     fun type(text: String) {
         if (suggestionsEnabled && WordNormalizer.isWordText(text)) {
-            if (word.isEmpty()) continueWordAtCursor()
-            word.append(text)
-            editor.setComposingText(composingWord)
+            editor.batch {
+                if (word.isEmpty()) continueWordAtCursor()
+                word.append(text)
+                editor.setComposingText(composingWord)
+            }
         } else {
             endWord()
             editor.commitText(text)
@@ -72,9 +77,11 @@ class TypingSession(
     }
 
     fun pickSuggestion(suggestion: String) {
-        if (word.isEmpty()) editor.deleteBefore(wordAtCursor().length)
-        word.clear()
-        editor.commitText("$suggestion ")
+        editor.batch {
+            if (word.isEmpty()) editor.deleteBefore(wordAtCursor().length)
+            word.clear()
+            editor.commitText("$suggestion ")
+        }
         publish()
     }
 
@@ -82,7 +89,9 @@ class TypingSession(
     fun onSelectionChanged(selStart: Int, selEnd: Int, candidatesStart: Int, candidatesEnd: Int) {
         if (word.isNotEmpty()) {
             when {
-                candidatesStart < 0 || candidatesEnd < 0 -> word.clear()
+                // The report can be older than the word. Then the field still has the word as composing text,
+                // and a later deletion would skip it and remove the text before it, so end it there too.
+                candidatesStart < 0 || candidatesEnd < 0 -> endWord()
                 selStart != selEnd || selEnd != candidatesEnd -> endWord()
                 else -> return
             }
